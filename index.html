@@ -1,0 +1,4815 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C1713" id="themeColorMeta" />
+  <title>KhayalGah (خیال گاہ) — The Sanctuary of Innovation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0C1713;
+      --bg-secondary: #10201B;
+      --bg-card: rgba(20, 29, 27, 0.88);
+      --bg-card-elevated: rgba(26, 38, 35, 0.94);
+      --bg-input: rgba(12, 20, 18, 0.78);
+      --bg-glass: rgba(18, 28, 25, 0.86);
+      --bg-overlay: rgba(8, 15, 12, 0.84);
+      --border-gold: rgba(229, 169, 60, 0.2);
+      --border-gold-strong: rgba(229, 169, 60, 0.45);
+      --border-subtle: rgba(244, 239, 230, 0.09);
+      --accent: #E5A93C;
+      --accent-hover: #F0BC5A;
+      --accent-soft: rgba(229, 169, 60, 0.12);
+      --accent-glow: rgba(229, 169, 60, 0.28);
+      --text-primary: #F4EFE6;
+      --text-secondary: #A6B2AE;
+      --text-muted: #768580;
+      --text-on-accent: #14110C;
+      --emerald: #34D399;
+      --emerald-bg: rgba(52, 211, 153, 0.13);
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.13);
+      --coral: #F87171;
+      --coral-bg: rgba(248, 113, 113, 0.13);
+      --shadow-card: 0 12px 32px rgba(4, 12, 9, 0.42), 0 1px 0 rgba(229, 169, 60, 0.08) inset;
+      --shadow-hero: 0 20px 50px rgba(4, 12, 9, 0.5), 0 0 0 1px rgba(229, 169, 60, 0.22);
+      --ambient-glow:
+        radial-gradient(ellipse 85% 52% at 50% -6%, rgba(36, 112, 74, 0.42), transparent 72%),
+        radial-gradient(ellipse 60% 50% at 10% 88%, rgba(24, 84, 56, 0.30), transparent 74%),
+        radial-gradient(ellipse 52% 44% at 90% 28%, rgba(28, 78, 56, 0.24), transparent 72%),
+        linear-gradient(162deg, #10261D 0%, #0D1916 48%, #0B1412 100%);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-urdu: 'Noto Nastaliq Urdu', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #FBF7F0;
+      --bg-secondary: #F4EDE1;
+      --bg-card: #FFFFFF;
+      --bg-card-elevated: #FDFBF7;
+      --bg-input: #FAF6EE;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --bg-overlay: rgba(30, 27, 24, 0.48);
+      --border-gold: rgba(180, 123, 30, 0.22);
+      --border-gold-strong: rgba(180, 123, 30, 0.5);
+      --border-subtle: rgba(30, 27, 24, 0.09);
+      --accent: #B47B1E;
+      --accent-hover: #9C6815;
+      --accent-soft: rgba(180, 123, 30, 0.1);
+      --accent-glow: rgba(180, 123, 30, 0.22);
+      --text-primary: #1E1B18;
+      --text-secondary: #5C554D;
+      --text-muted: #847B70;
+      --text-on-accent: #FFFFFF;
+      --emerald: #0D8A5F;
+      --emerald-bg: rgba(13, 138, 95, 0.11);
+      --amber: #B7791F;
+      --amber-bg: rgba(183, 121, 31, 0.12);
+      --coral: #C94A4A;
+      --coral-bg: rgba(201, 74, 74, 0.11);
+      --shadow-card: 0 8px 26px rgba(42, 32, 18, 0.06), 0 1px 2px rgba(42, 32, 18, 0.04);
+      --shadow-hero: 0 16px 40px rgba(42, 32, 18, 0.09), 0 0 0 1px rgba(180, 123, 30, 0.24);
+      --ambient-glow:
+        radial-gradient(ellipse 85% 50% at 50% -6%, rgba(34, 102, 68, 0.15), transparent 72%),
+        radial-gradient(ellipse 58% 46% at 10% 90%, rgba(27, 79, 54, 0.09), transparent 74%),
+        linear-gradient(162deg, #F1F6F2 0%, #FBF7F0 52%, #EFF5F0 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      background-image: var(--ambient-glow);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+      color: var(--text-primary);
+      min-height: 100dvh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* App Container */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px 80px;
+    }
+
+    /* Header */
+    .sanctuary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 0 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 28px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--accent-soft), transparent 85%);
+      border: 1px solid var(--border-gold-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+      box-shadow: 0 4px 18px rgba(229, 169, 60, 0.14);
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .brand-urdu {
+      font-family: var(--font-urdu);
+      font-size: clamp(1.05rem, 2vw, 1.32rem);
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.75;
+      direction: rtl;
+      opacity: 0.94;
+      padding-top: 2px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-top: 1px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      min-height: 38px;
+    }
+
+    .sync-pill:hover {
+      border-color: var(--border-gold-strong);
+      color: var(--text-primary);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .sync-dot.syncing {
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+      animation: pulseDot 1s infinite ease-in-out;
+    }
+
+    .sync-dot.error {
+      background: var(--coral);
+      box-shadow: 0 0 8px var(--coral);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      color: var(--accent);
+      border-color: var(--border-gold-strong);
+      background: var(--bg-card-elevated);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.hidden {
+      display: none;
+    }
+
+    .security-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .security-pill:hover {
+      border-color: var(--border-gold-strong);
+      color: var(--accent);
+    }
+
+    .security-pill.armed {
+      background: var(--accent-soft);
+      border-color: var(--border-gold-strong);
+      color: var(--accent);
+    }
+
+    .icon-btn.active-privacy {
+      background: var(--accent-soft);
+      border-color: var(--border-gold-strong);
+      color: var(--accent);
+    }
+
+    body.privacy-blurred .card-title,
+    body.privacy-blurred .card-body-text,
+    body.privacy-blurred .patent-callout-text,
+    body.privacy-blurred .lyra-textarea,
+    body.privacy-blurred .feasibility-rationale,
+    body.privacy-blurred .evolution-text {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+
+    body.privacy-blurred .spark-card:hover .card-title,
+    body.privacy-blurred .spark-card:hover .card-body-text,
+    body.privacy-blurred .spark-card:hover .patent-callout-text,
+    body.privacy-blurred .spark-card:hover .lyra-textarea,
+    body.privacy-blurred .spark-card:hover .feasibility-rationale,
+    body.privacy-blurred .spark-card:hover .evolution-text {
+      filter: blur(0);
+    }
+
+    .voice-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .voice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 15px;
+      min-height: 40px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .voice-btn:hover {
+      border-color: var(--border-gold-strong);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .voice-btn.recording {
+      background: var(--coral-bg);
+      border-color: var(--coral);
+      color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+      animation: micPulse 1.3s infinite ease-in-out;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.22); }
+      50% { box-shadow: 0 0 0 7px rgba(248, 113, 113, 0.05); }
+    }
+
+    .voice-live-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--coral);
+      background: var(--coral-bg);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin-bottom: 10px;
+    }
+
+    .voice-live-bar.active {
+      display: flex;
+    }
+
+    .voice-rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      flex-shrink: 0;
+      animation: pulseDot 0.9s infinite ease-in-out;
+    }
+
+    .card-title-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .non-patent-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .non-patent-badge:hover {
+      border-color: var(--border-gold-strong);
+      color: var(--accent);
+    }
+
+    .patent-badge-btn {
+      cursor: pointer;
+      border: none;
+    }
+
+    .delete-card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      color: var(--coral);
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .delete-card-btn:hover {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .inline-ext-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+
+    .inline-ext-link:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Top-Center Spark Capture Bar */
+    .capture-section {
+      max-width: 790px;
+      margin: 0 auto 28px;
+    }
+
+    .capture-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px 16px;
+      box-shadow: var(--shadow-hero);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .capture-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.65;
+    }
+
+    .capture-card:focus-within {
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--shadow-hero), 0 0 32px rgba(229, 169, 60, 0.13);
+    }
+
+    .capture-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .capture-heading {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0.01em;
+    }
+
+    .ai-mode-badge {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+    }
+
+    .ai-mode-badge:hover {
+      border-color: var(--border-gold-strong);
+    }
+
+    .ai-mode-badge.live {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .spark-textarea {
+      width: 100%;
+      min-height: 92px;
+      max-height: 280px;
+      resize: none;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 1.03rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      padding: 4px 2px 10px;
+    }
+
+    .spark-textarea::placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .capture-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .capture-left-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .genre-override-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      outline: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .genre-override-select:hover,
+    .genre-override-select:focus {
+      border-color: var(--border-gold-strong);
+      color: var(--text-primary);
+    }
+
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      opacity: 0.76;
+    }
+
+    .capture-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent), #D08D22);
+      color: var(--text-on-accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 22px var(--accent-glow), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+    }
+
+    .capture-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+
+    .capture-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .capture-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* Vault Pulse Strip */
+    .pulse-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 790px;
+      margin: 0 auto 24px;
+    }
+
+    .pulse-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      transition: var(--transition);
+      text-align: left;
+    }
+
+    .pulse-item.interactive:hover {
+      border-color: var(--border-gold-strong);
+      transform: translateY(-1px);
+    }
+
+    .pulse-value {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pulse-value.gold {
+      color: var(--accent);
+    }
+
+    .pulse-value.emerald {
+      color: var(--emerald);
+    }
+
+    .pulse-label {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Search & Filter Controls */
+    .filter-zone {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1 1 250px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 38px 10px 41px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--border-gold-strong);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .search-clear-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .search-clear-btn.hidden {
+      display: none;
+    }
+
+    .patent-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .patent-toggle-label:has(input:checked) {
+      border-color: var(--border-gold-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 38px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-pill);
+      background: rgba(156, 163, 175, 0.28);
+      transition: var(--transition);
+    }
+
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--accent);
+    }
+
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(17px);
+      background: var(--text-on-accent);
+    }
+
+    .sort-select {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sort-select:focus {
+      border-color: var(--border-gold-strong);
+    }
+
+    .pills-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pills-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .pills-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pills-row-label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      transition: var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-gold-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-accent);
+      font-weight: 600;
+    }
+
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      opacity: 0.78;
+    }
+
+    /* Vault Grid */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Spark Card */
+    .spark-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      animation: cardEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .spark-card:hover {
+      border-color: var(--border-gold-strong);
+    }
+
+    .spark-card.patent-highlight {
+      border-color: rgba(229, 169, 60, 0.44);
+      box-shadow: var(--shadow-card), 0 0 24px rgba(229, 169, 60, 0.08);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .genre-badge {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sample-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(156, 163, 175, 0.14);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Shimmering Gold Patent Badge */
+    .patent-badge {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #1A1306;
+      background: linear-gradient(120deg, #D49226 0%, #F7D47C 48%, #E5A93C 100%);
+      box-shadow: 0 2px 12px rgba(229, 169, 60, 0.34);
+    }
+
+    .patent-badge::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.62) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: goldShimmer 3.2s infinite ease-in-out;
+    }
+
+    @keyframes goldShimmer {
+      0%, 55% { transform: translateX(-120%); }
+      100% { transform: translateX(140%); }
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .card-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .card-icon-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card-icon-btn.danger:hover {
+      background: var(--coral-bg);
+      color: var(--coral);
+    }
+
+    .card-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .card-timestamp {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-body-text {
+      font-size: 0.93rem;
+      line-height: 1.66;
+      color: var(--text-primary);
+      opacity: 0.92;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Feasibility Meter */
+    .feasibility-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feasibility-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .feasibility-score-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .feasibility-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .feasibility-pct {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .feasibility-pct.high { color: var(--emerald); background: var(--emerald-bg); }
+    .feasibility-pct.mid { color: var(--amber); background: var(--amber-bg); }
+    .feasibility-pct.low { color: var(--coral); background: var(--coral-bg); }
+
+    .reeval-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-gold);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+      min-height: 30px;
+    }
+
+    .reeval-btn:hover:not(:disabled) {
+      border-color: var(--border-gold-strong);
+      background: rgba(229, 169, 60, 0.2);
+    }
+
+    .reeval-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .feasibility-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(156, 163, 175, 0.16);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .feasibility-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feasibility-fill.high { background: linear-gradient(90deg, #10B981, var(--emerald)); }
+    .feasibility-fill.mid { background: linear-gradient(90deg, #D97706, var(--amber)); }
+    .feasibility-fill.low { background: linear-gradient(90deg, #DC2626, var(--coral)); }
+
+    .feasibility-rationale {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Patent Callout */
+    .patent-callout {
+      background: linear-gradient(135deg, rgba(229, 169, 60, 0.1), rgba(229, 169, 60, 0.03));
+      border: 1px solid var(--border-gold-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .patent-callout-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .patent-callout-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .patent-callout-text {
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      opacity: 0.9;
+      line-height: 1.52;
+    }
+
+    /* Progress Pipeline Selector */
+    .pipeline-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .section-mini-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stage-btn {
+      padding: 7px 4px;
+      min-height: 36px;
+      border-radius: 9px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-align: center;
+      transition: var(--transition);
+      line-height: 1.2;
+    }
+
+    .stage-btn:hover {
+      color: var(--text-primary);
+      background: rgba(229, 169, 60, 0.07);
+    }
+
+    .stage-btn.passed {
+      color: var(--text-secondary);
+    }
+
+    .stage-btn.active {
+      background: var(--accent);
+      color: var(--text-on-accent);
+      font-weight: 700;
+      box-shadow: 0 3px 12px var(--accent-glow);
+    }
+
+    .stage-btn.active.realized {
+      background: var(--emerald);
+      color: #071A12;
+      box-shadow: 0 3px 12px rgba(52, 211, 153, 0.3);
+    }
+
+    /* Lyra's Co-Pilot Notes */
+    .lyra-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color var(--transition);
+    }
+
+    .lyra-box:focus-within {
+      border-color: var(--border-gold-strong);
+    }
+
+    .lyra-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lyra-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lyra-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .saved-indicator {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--emerald);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .saved-indicator.visible {
+      opacity: 1;
+    }
+
+    .mini-text-btn {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-text-btn:hover {
+      border-color: var(--border-gold-strong);
+      color: var(--accent);
+    }
+
+    .lyra-textarea {
+      width: 100%;
+      min-height: 66px;
+      resize: vertical;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .lyra-textarea::placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Card Footer & Evolution Log */
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .log-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .log-toggle-btn:hover {
+      color: var(--accent);
+      border-color: var(--border-gold-strong);
+    }
+
+    .log-chevron {
+      transition: transform 0.22s ease;
+    }
+
+    .log-toggle-btn[aria-expanded="true"] .log-chevron {
+      transform: rotate(180deg);
+    }
+
+    .footer-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .gmail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .gmail-btn:hover {
+      background: var(--accent);
+      color: var(--text-on-accent);
+      border-color: var(--accent);
+    }
+
+    .evolution-drawer {
+      display: none;
+      margin-top: 4px;
+      padding: 13px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .evolution-drawer.open {
+      display: flex;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .evolution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .evolution-list::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: var(--border-gold);
+    }
+
+    .evolution-entry {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .evolution-entry::before {
+      content: '';
+      position: absolute;
+      left: -15px;
+      top: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-input);
+    }
+
+    .evolution-time {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--text-muted);
+    }
+
+    .evolution-text {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .quick-log-form {
+      display: flex;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .quick-log-input {
+      flex: 1;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .quick-log-input:focus {
+      border-color: var(--border-gold-strong);
+    }
+
+    .quick-log-submit {
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .quick-log-submit:hover {
+      background: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 54px 24px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-gold);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-urdu {
+      font-family: var(--font-urdu);
+      font-size: 1.45rem;
+      color: var(--accent);
+      line-height: 2;
+    }
+
+    .empty-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .empty-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 440px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: var(--bg-overlay);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 610px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      background: var(--bg-card);
+      z-index: 2;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 22px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .modal-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 9px 14px 11px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    .form-section {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-section-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-help {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .text-input,
+    .modal-textarea,
+    .modal-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .modal-textarea {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .text-input:focus,
+    .modal-textarea:focus,
+    .modal-select:focus {
+      border-color: var(--border-gold-strong);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .input-with-action {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input-with-action .text-input {
+      flex: 1;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      min-height: 42px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent), #D08D22);
+      color: var(--text-on-accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      min-height: 42px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--border-gold-strong);
+      color: var(--accent);
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      min-height: 42px;
+      border-radius: var(--radius-pill);
+      background: var(--coral-bg);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: var(--coral);
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: var(--transition);
+    }
+
+    .btn-danger:hover {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .range-slider {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .setup-details {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+    }
+
+    .setup-details summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .setup-details ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: 1.5;
+    }
+
+    /* PIN Lock Screen */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 21, 17, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    [data-theme="light"] .pin-overlay {
+      background: rgba(251, 247, 240, 0.88);
+    }
+
+    .pin-overlay.active {
+      display: flex;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 350px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 28px;
+      padding: 30px 24px 24px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 16px;
+      margin: 4px 0 6px;
+    }
+
+    .pin-dots.shake {
+      animation: shakeX 0.36s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--border-gold-strong);
+      background: transparent;
+      transition: var(--transition);
+    }
+
+    .pin-dot.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+      transform: scale(1.1);
+    }
+
+    .pin-error {
+      font-size: 0.78rem;
+      color: var(--coral);
+      min-height: 18px;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 68px);
+      gap: 13px;
+      justify-content: center;
+    }
+
+    .pin-key {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background var(--transition), border-color var(--transition);
+    }
+
+    .pin-key:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pin-key:active {
+      transform: scale(0.93);
+    }
+
+    .pin-key.muted {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .pin-reset-link {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-decoration: underline;
+      margin-top: 4px;
+    }
+
+    .pin-reset-link:hover {
+      color: var(--coral);
+    }
+
+    /* Toast Notifications */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2500;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(440px, calc(100vw - 28px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 14px;
+      padding: 12px 15px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      animation: toastUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes toastUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-action {
+      font-weight: 700;
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      flex-shrink: 0;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Footer */
+    .sanctuary-footer {
+      text-align: center;
+      margin-top: 42px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .vault-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 0 14px 72px;
+      }
+
+      .sanctuary-header {
+        padding: 15px 0 14px;
+        margin-bottom: 20px;
+      }
+
+      .brand-emblem {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+      }
+
+      .sync-pill .sync-text {
+        display: none;
+      }
+
+      .sync-pill {
+        padding: 8px 10px;
+      }
+
+      .pulse-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .capture-card {
+        padding: 15px;
+      }
+
+      .shortcut-hint {
+        display: none;
+      }
+
+      .capture-btn {
+        width: 100%;
+      }
+
+      .spark-card {
+        padding: 16px;
+      }
+
+      .stage-btn {
+        font-size: 0.68rem;
+        padding: 7px 2px;
+      }
+
+      .modal-body {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Frosted Glass 4-Digit PIN Lock Screen -->
+  <div id="pinOverlay" class="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pinHeading">
+    <div class="pin-card">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title-row" style="justify-content:center;">
+          <h2 id="pinHeading" class="brand-name" style="font-size:1.5rem;">KhayalGah</h2>
+          <span class="brand-urdu" style="font-size:1.12rem;">خیال گاہ</span>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:2px;">Enter your 4-digit Sanctuary PIN</p>
+      </div>
+      <div id="pinDots" class="pin-dots" aria-label="PIN digits entered">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div id="pinError" class="pin-error" role="alert"></div>
+      <div class="pin-keypad" id="pinKeypad">
+        <button type="button" class="pin-key" data-digit="1">1</button>
+        <button type="button" class="pin-key" data-digit="2">2</button>
+        <button type="button" class="pin-key" data-digit="3">3</button>
+        <button type="button" class="pin-key" data-digit="4">4</button>
+        <button type="button" class="pin-key" data-digit="5">5</button>
+        <button type="button" class="pin-key" data-digit="6">6</button>
+        <button type="button" class="pin-key" data-digit="7">7</button>
+        <button type="button" class="pin-key" data-digit="8">8</button>
+        <button type="button" class="pin-key" data-digit="9">9</button>
+        <button type="button" class="pin-key muted" data-action="clear">Clear</button>
+        <button type="button" class="pin-key" data-digit="0">0</button>
+        <button type="button" class="pin-key muted" data-action="backspace" aria-label="Backspace">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+        </button>
+      </div>
+      <button type="button" id="forgotPinBtn" class="pin-reset-link">Forgot PIN? Disable lock</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Brand Header -->
+    <header class="sanctuary-header">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
+            <circle cx="19" cy="5" r="1.2" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <div class="brand-title-row">
+            <h1 class="brand-name">KhayalGah</h1>
+            <span class="brand-urdu" lang="ur">خیال گاہ</span>
+          </div>
+          <p class="brand-subtitle">The Birthplace of Innovation</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="syncStatusBtn" class="sync-pill" title="Cloud Sync & Local Privacy Status">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncLabel" class="sync-text">Local Vault</span>
+        </button>
+        <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Midnight Sanctuary / Warm Parchment" aria-label="Toggle color theme">
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button type="button" id="privacyBlurBtn" class="icon-btn" title="Privacy Veil: blur idea text on shared screens" aria-label="Toggle privacy blur">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+        </button>
+        <button type="button" id="lockNowBtn" class="security-pill" title="Configure or activate 4-Digit PIN Lock" aria-label="4-Digit PIN Security">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span id="lockBtnLabel">Set PIN</span>
+        </button>
+        <button type="button" id="openSettingsBtn" class="icon-btn" title="Settings, AI Key, Sync & PIN" aria-label="Open Settings">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top-Center Brain Dump / Spark Capture Bar -->
+    <section class="capture-section" aria-label="Spark Capture">
+      <form id="captureForm" class="capture-card">
+        <div class="capture-label-row">
+          <span class="capture-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"/></svg>
+            Brain Dump / Spark Capture
+          </span>
+          <button type="button" id="aiModeBadge" class="ai-mode-badge" title="Configure Gemini AI in Settings">
+            Offline Engine · Add Gemini Key
+          </button>
+        </div>
+
+        <textarea
+          id="sparkInput"
+          class="spark-textarea"
+          dir="auto"
+          rows="3"
+          placeholder="Type or speak a raw spark, an invention, a SaaS hunch, a couplet, or a quiet realization..."
+          aria-label="Write or speak your idea or spark"
+        ></textarea>
+
+        <div id="voiceLiveBar" class="voice-live-bar" aria-live="polite">
+          <span class="voice-rec-dot"></span>
+          <span id="voiceLiveText">Listening... speak your idea freely. Tap Stop when done.</span>
+        </div>
+
+        <div class="capture-footer">
+          <div class="capture-left-controls">
+            <div class="voice-controls">
+              <button type="button" id="voiceBtn" class="voice-btn" title="Dictate your idea by voice" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                <span id="voiceBtnText">Speak Idea</span>
+              </button>
+              <select id="voiceLangSelect" class="genre-override-select" aria-label="Voice dictation language">
+                <option value="en-IN">Voice: English (IN)</option>
+                <option value="en-US">Voice: English (US)</option>
+                <option value="ur-PK">Voice: Urdu (اردو)</option>
+                <option value="hi-IN">Voice: Hindi (हिन्दी)</option>
+              </select>
+            </div>
+            <select id="genreOverrideSelect" class="genre-override-select" aria-label="Optional genre override">
+              <option value="AUTO">Genre: Auto-Classify</option>
+              <option value="SaaS & Tech">SaaS &amp; Tech</option>
+              <option value="Poetry & Ghazals">Poetry &amp; Ghazals</option>
+              <option value="Sci-Fi & Stories">Sci-Fi &amp; Stories</option>
+              <option value="Business & Process">Business &amp; Process</option>
+              <option value="Inventions & Hardware">Inventions &amp; Hardware</option>
+              <option value="Life & Wisdom">Life &amp; Wisdom</option>
+            </select>
+          </div>
+
+          <button type="submit" id="captureBtn" class="capture-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"/></svg>
+            <span id="captureBtnText">Capture Spark</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Sanctuary Pulse Strip -->
+    <section class="pulse-strip" aria-label="Vault overview">
+      <div class="pulse-item">
+        <span id="statTotal" class="pulse-value">0</span>
+        <span class="pulse-label">Vaulted Sparks</span>
+      </div>
+      <div class="pulse-item">
+        <span id="statPatent" class="pulse-value gold">0</span>
+        <span class="pulse-label">Patentable Ideas</span>
+      </div>
+      <div class="pulse-item">
+        <span id="statAvgFeas" class="pulse-value">0%</span>
+        <span class="pulse-label">Avg Feasibility</span>
+      </div>
+      <button type="button" id="statRealizedBtn" class="pulse-item interactive" title="Filter Realized Sparks">
+        <span id="statRealized" class="pulse-value emerald">0</span>
+        <span class="pulse-label">Realized</span>
+      </button>
+    </section>
+
+    <!-- Smart Search & Filtering -->
+    <section class="filter-zone" aria-label="Search and filters">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search sparks, titles, patent notes, or Lyra's notes..."
+            aria-label="Search sparks"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear-btn hidden" aria-label="Clear search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <select id="sortSelect" class="sort-select" aria-label="Sort sparks">
+          <option value="newest">Sort: Newest First</option>
+          <option value="feasibility">Sort: Highest Feasibility</option>
+          <option value="updated">Sort: Recently Evolved</option>
+        </select>
+      </div>
+
+      <div class="pills-group">
+        <div class="pills-row" id="genrePills" role="group" aria-label="Filter by genre"></div>
+        <div class="pills-row" id="statusPills" role="group" aria-label="Filter by progress status"></div>
+      </div>
+    </section>
+
+    <!-- Ideas Vault Grid -->
+    <main id="vaultGrid" class="vault-grid" aria-live="polite"></main>
+
+    <footer class="sanctuary-footer">
+      <p>KhayalGah (خیال گاہ) · Local-first private vault stored in your browser. Zero third-party servers.</p>
+    </footer>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">Sanctuary Settings</h2>
+        <button type="button" class="card-icon-btn" data-close-modal="settingsModal" aria-label="Close settings">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="ai" role="tab">AI Intelligence</button>
+        <button type="button" class="tab-btn" data-tab="sync" role="tab">Lyra &amp; Cloud Sync</button>
+        <button type="button" class="tab-btn" data-tab="security" role="tab">PIN Security</button>
+        <button type="button" class="tab-btn" data-tab="backup" role="tab">JSON Backup</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: AI Intelligence -->
+        <div class="tab-pane active" data-pane="ai">
+          <div class="form-section">
+            <div class="form-section-title">
+              <span>Gemini AI Engine</span>
+              <span id="aiKeyStatusTag" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-secondary);">Offline Mode</span>
+            </div>
+            <p class="form-help">
+              Add your personal Google Gemini API key (<a class="inline-ext-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">get one at Google AI Studio ↗</a>) to unlock automatic literary titles, smart genre classification, live feasibility scoring &amp; re-evaluation, Patent &amp; IP radar notes, and Lyra Co-Pilot plan drafting. Your key stays strictly in your browser's LocalStorage.
+            </p>
+            <div class="form-field">
+              <label for="geminiKeyInput" class="form-label">Gemini API Key</label>
+              <div class="input-with-action">
+                <input type="password" id="geminiKeyInput" class="text-input" placeholder="AIza..." autocomplete="off" />
+                <button type="button" id="toggleKeyVisBtn" class="btn-secondary" style="padding:0 13px;">Show</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="geminiModelSelect" class="form-label">Gemini Model</label>
+              <select id="geminiModelSelect" class="modal-select">
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast &amp; Recommended)</option>
+                <option value="gemini-3-flash-preview">gemini-3-flash-preview (Deepest Reasoning)</option>
+                <option value="gemini-3.5-flash">gemini-3.5-flash (Lightweight)</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="saveAiSettingsBtn" class="btn-primary">Save AI Settings</button>
+              <button type="button" id="testGeminiBtn" class="btn-secondary">Test Connection</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Cloud Sync & Lyra Bridge -->
+        <div class="tab-pane" data-pane="sync">
+          <!-- Google Drive Auto-Sync -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span>Google Drive Auto-Sync (Lyra Bridge)</span>
+              <span id="gdriveConnBadge" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">Not Connected</span>
+            </div>
+            <p class="form-help">
+              Automatically syncs your private vault to <code style="font-family:var(--font-mono); color:var(--accent);">KhayalGah_Vault_Live.json</code> in your personal Google Drive so Lyra can read and track your ideas directly—no manual copy-paste required.
+            </p>
+            <div class="form-field">
+              <label for="gdriveClientIdInput" class="form-label">Google OAuth Client ID (Web Application)</label>
+              <input type="text" id="gdriveClientIdInput" class="text-input" placeholder="1234567890-xxxx.apps.googleusercontent.com" autocomplete="off" />
+            </div>
+            <div class="switch-row">
+              <span class="form-label">Auto-sync on every add/update</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="gdriveAutoSyncToggle" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="connectGdriveBtn" class="btn-primary">Connect Google Drive</button>
+              <button type="button" id="pushGdriveBtn" class="btn-secondary">Push Now</button>
+              <button type="button" id="pullGdriveBtn" class="btn-secondary">Pull from Drive</button>
+            </div>
+            <details class="setup-details">
+              <summary>Quick Google Drive Client ID setup guide</summary>
+              <ol>
+                <li>In <a class="inline-ext-link" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud Console ↗</a>, enable the <strong>Google Drive API</strong>.</li>
+                <li>Create an OAuth 2.0 Client ID (type: Web Application) and add your hosted origin URL under Authorized JavaScript Origins.</li>
+                <li>Paste the Client ID above and click <strong>Connect Google Drive</strong>. Uses minimal <code>drive.file</code> scope so KhayalGah can only touch <code>KhayalGah_Vault_Live.json</code>.</li>
+              </ol>
+            </details>
+          </div>
+
+          <!-- Secret GitHub Gist Sync -->
+          <div class="form-section">
+            <div class="form-section-title">
+              <span>Secret GitHub Gist Sync</span>
+              <span id="gistConnBadge" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">Idle</span>
+            </div>
+            <p class="form-help">
+              Cross-device sync between Android Chrome and Desktop via a private secret GitHub Gist (<a class="inline-ext-link" href="https://github.com/settings/tokens/new?scopes=gist&description=KhayalGah+Sync" target="_blank" rel="noopener noreferrer">create a Gist token on GitHub ↗</a>). Leave Gist ID blank on first push to auto-create a secret Gist.
+            </p>
+            <div class="form-field">
+              <label for="gistTokenInput" class="form-label">GitHub Personal Access Token (<code>gist</code> scope)</label>
+              <input type="password" id="gistTokenInput" class="text-input" placeholder="ghp_... or github_pat_..." autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="gistIdInput" class="form-label">Secret Gist ID (optional on first push)</label>
+              <input type="text" id="gistIdInput" class="text-input" placeholder="Auto-filled after first push" autocomplete="off" />
+            </div>
+            <div class="switch-row">
+              <span class="form-label">Auto-sync to Secret Gist on changes</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="gistAutoSyncToggle" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="saveGistBtn" class="btn-primary">Save &amp; Push Gist</button>
+              <button type="button" id="pullGistBtn" class="btn-secondary">Pull from Gist</button>
+            </div>
+          </div>
+
+          <!-- Gmail Bridge Config -->
+          <div class="form-section">
+            <div class="form-section-title"><span>One-Tap Gmail Bridge</span></div>
+            <div class="form-field">
+              <label for="gmailAddressInput" class="form-label">Default Recipient Email (your Gmail address)</label>
+              <input type="email" id="gmailAddressInput" class="text-input" placeholder="you@gmail.com" />
+              <span class="form-help">Pre-fills the "To" field whenever you tap <strong>Log to Gmail</strong> on any card (subject automatically becomes <code>[KHAYALGAH] &lt;Idea Title&gt;</code>).</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="saveGmailBtn" class="btn-secondary">Save Gmail Address</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Security & PIN -->
+        <div class="tab-pane" data-pane="security">
+          <div class="form-section">
+            <div class="form-section-title">
+              <span>4-Digit Sanctuary PIN Lock</span>
+              <span id="pinStatusBadge" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">Disabled</span>
+            </div>
+            <p class="form-help">
+              Protect your ideas on shared devices with a frosted-glass 4-digit PIN keypad on startup. Your PIN is stored locally as a one-way cryptographic hash.
+            </p>
+            <div class="form-field">
+              <label for="newPinInput" class="form-label">Set or Change 4-Digit PIN</label>
+              <input type="password" id="newPinInput" class="text-input" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="Enter 4 digits (e.g. 2486)" />
+            </div>
+            <div class="form-field">
+              <label for="confirmPinInput" class="form-label">Confirm 4-Digit PIN</label>
+              <input type="password" id="confirmPinInput" class="text-input" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="Repeat 4 digits" />
+            </div>
+            <div class="btn-row">
+              <button type="button" id="enablePinBtn" class="btn-primary">Save &amp; Enable PIN</button>
+              <button type="button" id="testLockBtn" class="btn-secondary">Lock Now</button>
+              <button type="button" id="disablePinBtn" class="btn-danger">Disable PIN</button>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title"><span>Additional Security Measures</span></div>
+            <div class="form-field">
+              <label for="autoLockSelect" class="form-label">Auto-Lock After Inactivity (requires PIN enabled)</label>
+              <select id="autoLockSelect" class="modal-select">
+                <option value="0">Off (Manual lock &amp; startup only)</option>
+                <option value="2">After 2 minutes idle</option>
+                <option value="5">After 5 minutes idle</option>
+                <option value="15">After 15 minutes idle</option>
+              </select>
+            </div>
+            <div class="switch-row">
+              <span class="form-label">Auto-lock immediately when switching tabs or minimizing</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="lockOnHideToggle" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <p class="form-help">You can also tap the eye-off Privacy Veil button in the header anytime to blur your ideas on shared screens.</p>
+          </div>
+        </div>
+
+        <!-- Tab 4: JSON Backup -->
+        <div class="tab-pane" data-pane="backup">
+          <div class="form-section">
+            <div class="form-section-title"><span>Portable JSON Vault</span></div>
+            <p class="form-help">
+              Export your complete vault as <code style="font-family:var(--font-mono); color:var(--accent);">KhayalGah_Vault_Live.json</code> or import an existing backup to keep mobile and desktop aligned offline.
+            </p>
+            <div class="btn-row">
+              <button type="button" id="exportJsonBtn" class="btn-primary">Export JSON Vault</button>
+              <button type="button" id="importJsonTriggerBtn" class="btn-secondary">Import JSON File</button>
+              <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title"><span>Vault Maintenance</span></div>
+            <p class="form-help">Permanently clear all ideas stored in this browser's local vault. Export a JSON backup first if needed.</p>
+            <div class="btn-row">
+              <button type="button" id="clearVaultBtn" class="btn-danger">Clear Entire Vault</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Spark Modal -->
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="editModalTitle" class="modal-title">Refine Spark Details</h2>
+        <button type="button" class="card-icon-btn" data-close-modal="editModal" aria-label="Close edit modal">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="editSparkForm" class="modal-body">
+        <input type="hidden" id="editIdeaId" />
+        <div class="form-field">
+          <label for="editTitleInput" class="form-label">Title (3–5 concise words)</label>
+          <input type="text" id="editTitleInput" class="text-input" required maxlength="100" />
+        </div>
+        <div class="form-field">
+          <label for="editGenreSelect" class="form-label">Genre</label>
+          <select id="editGenreSelect" class="modal-select">
+            <option value="SaaS & Tech">SaaS &amp; Tech</option>
+            <option value="Poetry & Ghazals">Poetry &amp; Ghazals</option>
+            <option value="Sci-Fi & Stories">Sci-Fi &amp; Stories</option>
+            <option value="Business & Process">Business &amp; Process</option>
+            <option value="Inventions & Hardware">Inventions &amp; Hardware</option>
+            <option value="Life & Wisdom">Life &amp; Wisdom</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="editRawInput" class="form-label">Original Spark</label>
+          <textarea id="editRawInput" class="modal-textarea" dir="auto" rows="4" required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="editFeasRange" class="form-label">Feasibility Score: <strong id="editFeasValue" style="font-family:var(--font-mono); color:var(--accent);">50%</strong></label>
+          <div class="range-row">
+            <input type="range" id="editFeasRange" class="range-slider" min="0" max="100" value="50" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="editFeasRationale" class="form-label">Feasibility Rationale (1 sentence)</label>
+          <input type="text" id="editFeasRationale" class="text-input" maxlength="240" />
+        </div>
+        <div class="form-section" style="gap:10px;">
+          <div class="switch-row">
+            <span class="form-label" style="color:var(--accent);">Flag Patent &amp; IP Potential</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="editPatentToggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="form-field">
+            <label for="editPatentNote" class="form-label">Patentability Note (concrete technical / process novelty)</label>
+            <textarea id="editPatentNote" class="modal-textarea" rows="2" placeholder="Describe the concrete mechanism, architecture, or process step that could make this patentable..."></textarea>
+          </div>
+        </div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" class="btn-secondary" data-close-modal="editModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Refinements</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manual / Offline Re-Evaluate Feasibility Modal -->
+  <div id="reevalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reevalModalTitle">
+    <div class="modal-panel" style="max-width:500px;">
+      <div class="modal-header">
+        <h2 id="reevalModalTitle" class="modal-title">Re-Evaluate Feasibility</h2>
+        <button type="button" class="card-icon-btn" data-close-modal="reevalModal" aria-label="Close re-evaluate modal">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="reevalForm" class="modal-body">
+        <input type="hidden" id="reevalIdeaId" />
+        <p id="reevalContextText" class="form-help"></p>
+        <div class="form-field">
+          <label for="reevalRange" class="form-label">Updated Feasibility: <strong id="reevalRangeVal" style="font-family:var(--font-mono); color:var(--accent);">70%</strong></label>
+          <input type="range" id="reevalRange" class="range-slider" min="0" max="100" value="70" />
+        </div>
+        <div class="form-field">
+          <label for="reevalRationaleInput" class="form-label">What changed? (1-sentence rationale)</label>
+          <textarea id="reevalRationaleInput" class="modal-textarea" rows="2" placeholder="e.g., New local edge AI models now run this offline without cloud GPU costs."></textarea>
+        </div>
+        <div class="btn-row" style="justify-content:space-between;">
+          <button type="button" id="reevalAutoHeuristicBtn" class="btn-secondary">Local Re-Scan</button>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" data-close-modal="reevalModal">Cancel</button>
+            <button type="submit" class="btn-primary">Log Re-Evaluation</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic Confirmation Modal (replaces confirm/prompt safely) -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-panel" style="max-width:440px;">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Confirm Action</h2>
+        <button type="button" class="card-icon-btn" data-close-modal="confirmModal" aria-label="Close confirmation">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size:0.9rem; color:var(--text-secondary); line-height:1.55;"></p>
+        <div class="btn-row" id="confirmBtnRow" style="justify-content:flex-end;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const VAULT_STORAGE_KEY = 'khayalgah_vault_v1';
+      const SETTINGS_STORAGE_KEY = 'khayalgah_settings_v1';
+      const DRIVE_FILE_NAME = 'KhayalGah_Vault_Live.json';
+
+      const GENRES = [
+        'SaaS & Tech',
+        'Poetry & Ghazals',
+        'Sci-Fi & Stories',
+        'Business & Process',
+        'Inventions & Hardware',
+        'Life & Wisdom'
+      ];
+
+      const STAGES = ['Raw Spark', 'Shaping Up', 'In Progress', 'Realized'];
+
+      const DEFAULT_SETTINGS = {
+        theme: 'dark',
+        pinEnabled: false,
+        pinHash: '',
+        autoLockMinutes: 0,
+        lockOnHide: false,
+        voiceLang: 'en-IN',
+        geminiApiKey: '',
+        geminiModel: 'gemini-3.5-flash-lite',
+        gmailAddress: '',
+        gdriveClientId: '',
+        gdriveFileId: '',
+        gdriveAutoSync: false,
+        gistToken: '',
+        gistId: '',
+        gistAutoSync: false,
+        lastSyncedAt: null,
+        lastSyncTarget: null
+      };
+
+      const memoryFallback = {};
+      function safeGetItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return memoryFallback[key] || null;
+        }
+      }
+      function safeSetItem(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          memoryFallback[key] = value;
+        }
+      }
+
+      // App State
+      let settings = loadSettings();
+      let vault = loadVault();
+      let filterState = {
+        search: '',
+        genre: 'ALL',
+        status: 'ALL',
+        sort: 'newest'
+      };
+      let speechRecognition = null;
+      let isRecordingVoice = false;
+      let voiceBaseText = '';
+      let idleLockTimer = null;
+      let expandedLogs = new Set();
+      let pinEntry = '';
+      let gdriveAccessToken = null;
+      let gdriveTokenExpiry = 0;
+      let gsiScriptPromise = null;
+      let lastDeletedIdea = null;
+      let syncDebounceTimer = null;
+
+      // Utility Functions
+      function generateId(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatTimestamp(isoString) {
+        const d = new Date(isoString);
+        if (isNaN(d.getTime())) return 'Unknown date';
+        const datePart = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        const timePart = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+        return datePart + ' · ' + timePart;
+      }
+
+      function formatShortTime(isoString) {
+        const d = new Date(isoString);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function getFeasibilityTier(score) {
+        const n = Number(score) || 0;
+        if (n >= 70) return 'high';
+        if (n >= 40) return 'mid';
+        return 'low';
+      }
+
+      async function hashPin(pin) {
+        const salted = 'khayalgah_sanctuary_salt_v1::' + pin;
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const buf = new TextEncoder().encode(salted);
+            const hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+            return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (e) {}
+        // Fallback deterministic hash if SubtleCrypto is unavailable
+        let h = 5381;
+        for (let i = 0; i < salted.length; i++) {
+          h = ((h << 5) + h) + salted.charCodeAt(i);
+          h = h & h;
+        }
+        return 'fb_' + Math.abs(h).toString(16);
+      }
+
+
+      function loadSettings() {
+        try {
+          const raw = safeGetItem(SETTINGS_STORAGE_KEY);
+          if (!raw) return Object.assign({}, DEFAULT_SETTINGS);
+          return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw));
+        } catch (e) {
+          return Object.assign({}, DEFAULT_SETTINGS);
+        }
+      }
+
+      function saveSettings() {
+        safeSetItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+        updateHeaderStatusIndicators();
+      }
+
+      function loadVault() {
+        try {
+          const raw = safeGetItem(VAULT_STORAGE_KEY);
+          if (!raw) {
+            const emptyVault = {
+              version: 1,
+              updatedAt: new Date().toISOString(),
+              ideas: []
+            };
+            safeSetItem(VAULT_STORAGE_KEY, JSON.stringify(emptyVault));
+            return emptyVault;
+          }
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.ideas)) {
+            throw new Error('Invalid vault structure');
+          }
+          // Strip any legacy sample sparks if present while preserving user ideas
+          const hadSamples = parsed.ideas.some(function (i) { return i && i.isSample === true; });
+          if (hadSamples) {
+            parsed.ideas = parsed.ideas.filter(function (i) { return !i || i.isSample !== true; });
+            parsed.updatedAt = new Date().toISOString();
+            safeSetItem(VAULT_STORAGE_KEY, JSON.stringify(parsed));
+          }
+          return parsed;
+        } catch (e) {
+          return {
+            version: 1,
+            updatedAt: new Date().toISOString(),
+            ideas: []
+          };
+        }
+      }
+
+      function saveVault(triggerAutoSync) {
+        vault.updatedAt = new Date().toISOString();
+        safeSetItem(VAULT_STORAGE_KEY, JSON.stringify(vault));
+        if (triggerAutoSync) {
+          scheduleAutoSync();
+        }
+      }
+
+      // Theme Handling
+      function applyTheme(theme) {
+        const resolved = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', resolved);
+        const meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', resolved === 'light' ? '#F1F6F2' : '#0C1713');
+        const sun = document.getElementById('themeIconSun');
+        const moon = document.getElementById('themeIconMoon');
+        if (sun && moon) {
+          sun.style.display = resolved === 'dark' ? 'block' : 'none';
+          moon.style.display = resolved === 'light' ? 'block' : 'none';
+        }
+      }
+
+      // Toast Notification System
+      function showToast(message, options) {
+        const opts = options || {};
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        const span = document.createElement('span');
+        span.textContent = message;
+        el.appendChild(span);
+
+        if (opts.actionLabel && typeof opts.onAction === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toast-action';
+          btn.textContent = opts.actionLabel;
+          btn.addEventListener('click', function () {
+            opts.onAction();
+            el.remove();
+          });
+          el.appendChild(btn);
+        }
+
+        stack.appendChild(el);
+        const ttl = opts.duration || 3800;
+        setTimeout(function () {
+          if (el.parentNode) el.remove();
+        }, ttl);
+      }
+
+      // Modal Helpers
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('open');
+          const anyOpen = document.querySelector('.modal-backdrop.open');
+          if (!anyOpen) document.body.style.overflow = '';
+        }
+      }
+
+      function openConfirmModal(title, message, actions) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        const row = document.getElementById('confirmBtnRow');
+        row.innerHTML = '';
+        actions.forEach(function (act) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = act.className || 'btn-secondary';
+          btn.textContent = act.label;
+          btn.addEventListener('click', function () {
+            closeModal('confirmModal');
+            if (typeof act.onClick === 'function') act.onClick();
+          });
+          row.appendChild(btn);
+        });
+        openModal('confirmModal');
+      }
+
+      // Offline Heuristic Intelligence Engine
+      function runLocalHeuristicAnalysis(rawText, genreOverride) {
+        const text = rawText.trim();
+        const lower = text.toLowerCase();
+
+        // 1. Genre Classification
+        let genre = genreOverride && genreOverride !== 'AUTO' ? genreOverride : 'Life & Wisdom';
+        if (!genreOverride || genreOverride === 'AUTO') {
+          const urduScript = /[\u0600-\u06FF]/.test(text);
+          const scores = {
+            'SaaS & Tech': 0,
+            'Poetry & Ghazals': urduScript ? 5 : 0,
+            'Sci-Fi & Stories': 0,
+            'Business & Process': 0,
+            'Inventions & Hardware': 0,
+            'Life & Wisdom': 1
+          };
+          const dict = {
+            'SaaS & Tech': ['app', 'saas', 'api', 'ai', 'llm', 'software', 'platform', 'chrome', 'plugin', 'dashboard', 'code', 'algorithm', 'automation', 'cloud', 'bot', 'database', 'mobile', 'web', 'agent', 'voice', 'workflow'],
+            'Poetry & Ghazals': ['ghazal', 'poem', 'poetry', 'sher', 'couplet', 'verse', 'stanza', 'rhyme', 'metaphor', 'radeef', 'qafiya', 'shayar', 'lyric', 'sonnet', 'haiku', 'urdu', 'ishq', 'khayal'],
+            'Sci-Fi & Stories': ['story', 'novel', 'novella', 'sci-fi', 'scifi', 'space', 'planet', 'orbit', 'future', '2100', '2200', 'character', 'protagonist', 'worldbuilding', 'dystopia', 'time travel', 'alien', 'cyberpunk', 'chapter', 'plot'],
+            'Business & Process': ['business', 'revenue', 'pricing', 'b2b', 'supply chain', 'operations', 'franchise', 'marketplace', 'logistics', 'workflow', 'onboarding', 'customer', 'margin', 'subscription', 'process', 'consulting', 'agency'],
+            'Inventions & Hardware': ['sensor', 'device', 'hardware', 'valve', 'circuit', 'solar', 'battery', 'drone', 'robot', 'material', 'lens', 'wearable', 'mechanical', 'prototype', 'microcontroller', '3d print', 'acoustic', 'thermal', 'invention', 'gadget'],
+            'Life & Wisdom': ['habit', 'mindfulness', 'philosophy', 'wisdom', 'reflection', 'gratitude', 'focus', 'family', 'journal', 'lesson', 'peace', 'discipline', 'meaning', 'perspective', 'sanctuary']
+          };
+          Object.keys(dict).forEach(function (g) {
+            dict[g].forEach(function (kw) {
+              if (lower.includes(kw)) scores[g] += 2;
+            });
+          });
+          let bestGenre = 'Life & Wisdom';
+          let bestScore = -1;
+          GENRES.forEach(function (g) {
+            if (scores[g] > bestScore) {
+              bestScore = scores[g];
+              bestGenre = g;
+            }
+          });
+          genre = bestGenre;
+        }
+
+        // 2. Concise 3-5 Word Title
+        const cleanFirstLine = text.split(/\n/)[0].replace(/[^\p{L}\p{N}\s'-]/gu, ' ').trim();
+        const stopWords = new Set(['a', 'an', 'the', 'to', 'of', 'for', 'that', 'this', 'with', 'build', 'create', 'make', 'idea', 'about', 'i', 'want', 'should', 'could', 'would', 'maybe']);
+        const words = cleanFirstLine.split(/\s+/).filter(Boolean);
+        let picked = words.filter(function (w) { return !stopWords.has(w.toLowerCase()); }).slice(0, 5);
+        if (picked.length < 3) picked = words.slice(0, 5);
+        let title = picked.join(' ').trim();
+        if (!title) title = 'Untitled Midnight Spark';
+        if (!/[\u0600-\u06FF]/.test(title)) {
+          title = title.split(' ').map(function (w) {
+            return w.charAt(0).toUpperCase() + w.slice(1);
+          }).join(' ');
+        }
+        if (title.length > 56) title = title.slice(0, 53).trim() + '...';
+
+        // 3. Feasibility Score & Rationale
+        let feasibility = 72;
+        let rationale = 'Local estimate: Concept looks actionable with current tools; add a Gemini API key in Settings for live deep feasibility analysis.';
+        if (genre === 'Poetry & Ghazals' || genre === 'Life & Wisdom') {
+          feasibility = 92;
+          rationale = 'Immediately realizable today with focused creative time and zero external technical blockers.';
+        } else if (genre === 'Sci-Fi & Stories') {
+          feasibility = 82;
+          rationale = 'Creative blueprint is ready for outlining and drafting immediately with minimal research overhead.';
+        } else if (genre === 'SaaS & Tech') {
+          feasibility = lower.includes('quantum') || lower.includes('brain-computer') || lower.includes('agi') ? 32 : 79;
+          rationale = feasibility >= 70
+            ? 'Buildable today using modern web APIs, cloud tooling, or on-device AI frameworks for a lean MVP.'
+            : 'Ambitious frontier technology dependencies make near-term execution challenging; revisit as hardware matures.';
+        } else if (genre === 'Inventions & Hardware') {
+          feasibility = lower.includes('fusion') || lower.includes('teleport') || lower.includes('antigravity') ? 22 : 61;
+          rationale = feasibility >= 50
+            ? 'Feasible for an initial benchtop prototype using off-the-shelf sensors and microcontrollers, pending physical testing.'
+            : 'Requires fundamental materials or physics breakthroughs not yet commercially available today.';
+        } else if (genre === 'Business & Process') {
+          feasibility = 74;
+          rationale = 'Operational concept can be validated quickly through a small pilot before scaling capital commitments.';
+        }
+
+        // 4. Patent & IP Potential Radar
+        const ipKeywords = ['sensor', 'device', 'valve', 'mechanism', 'algorithm', 'pipeline', 'hardware', 'method', 'system', 'wearable', 'battery', 'solar', 'patent', 'novel', 'acoustic', 'thermal', 'protocol', 'circuit', 'architecture', 'material', 'process'];
+        const ipHits = ipKeywords.filter(function (k) { return lower.includes(k); });
+        const eligibleGenre = genre === 'SaaS & Tech' || genre === 'Inventions & Hardware' || genre === 'Business & Process';
+        const patentPotential = eligibleGenre && (ipHits.length >= 2 || lower.includes('patent') || lower.includes('novel'));
+        const patentNote = patentPotential
+          ? 'Potential novelty detected around "' + ipHits.slice(0, 3).join(', ') + '". Document the exact technical architecture, measurable performance gain, and non-obvious workflow steps to strengthen patentability.'
+          : '';
+
+        return {
+          title: title,
+          genre: genre,
+          feasibility: Math.max(0, Math.min(100, Math.round(feasibility))),
+          feasibilityRationale: rationale,
+          patentPotential: patentPotential,
+          patentNote: patentNote,
+          aiEnriched: false
+        };
+      }
+
+      // Gemini API Integration
+      async function callGeminiJson(promptText) {
+        const apiKey = (settings.geminiApiKey || '').trim();
+        if (!apiKey) throw new Error('NO_KEY');
+        const model = settings.geminiModel || 'gemini-3.5-flash-lite';
+        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: promptText }] }],
+            generationConfig: {
+              temperature: 0.35,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
+
+        if (!response.ok) {
+          let errMsg = 'Gemini API error (' + response.status + ')';
+          try {
+            const errBody = await response.json();
+            if (errBody && errBody.error && errBody.error.message) errMsg = errBody.error.message;
+          } catch (e) {}
+          throw new Error(errMsg);
+        }
+
+        const data = await response.json();
+        const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+          ? data.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('')
+          : '';
+        if (!text) throw new Error('Empty AI response');
+
+        const cleaned = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
+        return JSON.parse(cleaned);
+      }
+
+      async function analyzeSparkWithAI(rawText, genreOverride) {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const genreRule = genreOverride && genreOverride !== 'AUTO'
+          ? 'The user explicitly selected genre "' + genreOverride + '", so use that exact genre.'
+          : 'Pick the single best genre from this exact list: ' + JSON.stringify(GENRES) + '.';
+
+        const prompt = [
+          'You are Lyra, the literary and innovation intelligence engine inside KhayalGah (a private sanctuary of ideas).',
+          'Today\'s date is ' + todayStr + '.',
+          'Analyze the following raw idea/spark and return STRICT JSON only with these exact keys:',
+          '{',
+          '  "title": "Concise 3 to 5 word evocative, clear title",',
+          '  "genre": "One exact genre from the allowed list",',
+          '  "feasibility": 0-100 integer representing how realistically buildable/doable this is today,',
+          '  "feasibilityRationale": "One crisp sentence explaining the feasibility score based on current technology and effort.",',
+          '  "patentPotential": true or false (whether this contains potentially patentable technical, hardware, algorithmic, or unique commercial process novelty; poetry/stories/general wisdom are usually false),',
+          '  "patentNote": "If patentPotential is true, write 1-2 concrete sentences explaining what specific technical implementation details or claims would make it patentable. If false, return empty string."',
+          '}',
+          genreRule,
+          'Raw Idea:',
+          rawText
+        ].join('\n');
+
+        const parsed = await callGeminiJson(prompt);
+        const validGenre = GENRES.includes(parsed.genre)
+          ? parsed.genre
+          : (genreOverride && genreOverride !== 'AUTO' ? genreOverride : 'Life & Wisdom');
+        const score = Math.max(0, Math.min(100, Math.round(Number(parsed.feasibility) || 50)));
+        return {
+          title: (parsed.title || 'Untitled Spark').trim().slice(0, 90),
+          genre: validGenre,
+          feasibility: score,
+          feasibilityRationale: (parsed.feasibilityRationale || 'Evaluated against current technical feasibility.').trim(),
+          patentPotential: Boolean(parsed.patentPotential),
+          patentNote: parsed.patentPotential ? (parsed.patentNote || 'Document concrete technical steps and measurable novelty to prepare an IP filing.').trim() : '',
+          aiEnriched: true
+        };
+      }
+
+      async function reevaluateIdeaWithAI(idea) {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const prompt = [
+          'You are Lyra inside KhayalGah. Re-evaluate the feasibility of this idea as of ' + todayStr + ', considering current technology, AI capabilities, hardware availability, and market maturity.',
+          'Return STRICT JSON only:',
+          '{',
+          '  "feasibility": 0-100 integer,',
+          '  "feasibilityRationale": "One crisp sentence explaining why it is this feasible today compared to before.",',
+          '  "patentPotential": true or false,',
+          '  "patentNote": "If true, brief note on concrete patentable implementation details; else empty string."',
+          '}',
+          'Title: ' + idea.title,
+          'Genre: ' + idea.genre,
+          'Idea: ' + idea.rawText,
+          'Previous Feasibility: ' + idea.feasibility + '% (' + idea.feasibilityRationale + ')',
+          'Lyra Notes: ' + (idea.lyraNotes || 'None')
+        ].join('\n');
+
+        const parsed = await callGeminiJson(prompt);
+        return {
+          feasibility: Math.max(0, Math.min(100, Math.round(Number(parsed.feasibility) || idea.feasibility))),
+          feasibilityRationale: (parsed.feasibilityRationale || idea.feasibilityRationale).trim(),
+          patentPotential: typeof parsed.patentPotential === 'boolean' ? parsed.patentPotential : idea.patentPotential,
+          patentNote: typeof parsed.patentNote === 'string' ? parsed.patentNote.trim() : idea.patentNote
+        };
+      }
+
+      async function draftLyraPlanWithAI(idea) {
+        const prompt = [
+          'You are Lyra, a warm, sharp innovation co-pilot inside KhayalGah.',
+          'Write a concise, actionable 3-step next-action plan (plain text, 45-75 words) for this idea. Return JSON: {"plan": "..."}.',
+          'Title: ' + idea.title,
+          'Genre: ' + idea.genre,
+          'Status: ' + idea.status,
+          'Idea: ' + idea.rawText,
+          'Existing Notes: ' + (idea.lyraNotes || 'None')
+        ].join('\n');
+        const parsed = await callGeminiJson(prompt);
+        return (parsed.plan || '').trim();
+      }
+
+      // Vault Mutations
+      function appendLog(idea, type, summary) {
+        if (!Array.isArray(idea.evolutionLog)) idea.evolutionLog = [];
+        idea.evolutionLog.unshift({
+          id: generateId('ev'),
+          timestamp: new Date().toISOString(),
+          type: type,
+          summary: summary
+        });
+        idea.updatedAt = new Date().toISOString();
+      }
+
+      async function handleCaptureSpark(e) {
+        e.preventDefault();
+        if (isRecordingVoice) stopVoiceCapture();
+        const input = document.getElementById('sparkInput');
+        const rawText = input.value.trim();
+        if (!rawText) {
+          showToast('Write a spark first before capturing.');
+          input.focus();
+          return;
+        }
+
+        const genreOverride = document.getElementById('genreOverrideSelect').value;
+        const btn = document.getElementById('captureBtn');
+        const btnText = document.getElementById('captureBtnText');
+        btn.disabled = true;
+        const hasKey = Boolean((settings.geminiApiKey || '').trim());
+        btnText.textContent = hasKey ? 'Analyzing with Gemini...' : 'Capturing Spark...';
+
+        let analysis;
+        let usedFallbackWarning = false;
+        if (hasKey) {
+          try {
+            analysis = await analyzeSparkWithAI(rawText, genreOverride);
+          } catch (err) {
+            analysis = runLocalHeuristicAnalysis(rawText, genreOverride);
+            usedFallbackWarning = true;
+          }
+        } else {
+          analysis = runLocalHeuristicAnalysis(rawText, genreOverride);
+        }
+
+        const nowIso = new Date().toISOString();
+        const newIdea = {
+          id: generateId('kg'),
+          title: analysis.title,
+          rawText: rawText,
+          genre: analysis.genre,
+          status: 'Raw Spark',
+          feasibility: analysis.feasibility,
+          feasibilityRationale: analysis.feasibilityRationale,
+          patentPotential: analysis.patentPotential,
+          patentNote: analysis.patentNote,
+          lyraNotes: '',
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          aiEnriched: analysis.aiEnriched,
+          isSample: false,
+          evolutionLog: [
+            {
+              id: generateId('ev'),
+              timestamp: nowIso,
+              type: 'created',
+              summary: 'Spark captured in ' + analysis.genre + ' · Feasibility ' + analysis.feasibility + '%' +
+                (analysis.patentPotential ? ' · Flagged as Patent Potential' : '') +
+                (analysis.aiEnriched ? ' (Gemini AI).' : ' (Local Engine).')
+            }
+          ]
+        };
+
+        vault.ideas.unshift(newIdea);
+        saveVault(true);
+
+        input.value = '';
+        autoResizeTextarea(input);
+        document.getElementById('genreOverrideSelect').value = 'AUTO';
+        btn.disabled = false;
+        btnText.textContent = 'Capture Spark';
+
+        renderAll();
+        if (usedFallbackWarning) {
+          showToast('Captured offline (Gemini unreachable). Check your API key in Settings.');
+        } else if (newIdea.patentPotential) {
+          showToast('Spark captured & highlighted for Patent Potential!');
+        } else {
+          showToast('Spark vaulted: "' + newIdea.title + '"');
+        }
+      }
+
+      function updateIdeaStatus(ideaId, newStatus) {
+        const idea = vault.ideas.find(function (i) { return i.id === ideaId; });
+        if (!idea || idea.status === newStatus) return;
+        const prev = idea.status;
+        idea.status = newStatus;
+        appendLog(idea, 'status', 'Status updated: ' + prev + ' → ' + newStatus + '.');
+        saveVault(true);
+        renderAll();
+        showToast('Moved "' + idea.title + '" to ' + newStatus);
+      }
+
+      function toggleIdeaPatentQuick(ideaId) {
+        const idea = vault.ideas.find(function (i) { return i.id === ideaId; });
+        if (!idea) return;
+        idea.patentPotential = !idea.patentPotential;
+        if (idea.patentPotential && !idea.patentNote) {
+          idea.patentNote = 'Flagged manually for IP review. Add concrete technical implementation details or process steps via Edit.';
+        }
+        appendLog(idea, 'patent', idea.patentPotential
+          ? 'Patent Potential badge activated for IP review.'
+          : 'Patent Potential badge cleared.');
+        saveVault(true);
+        renderAll();
+        showToast(idea.patentPotential ? 'Highlighted as Patent Potential.' : 'Patent Potential flag removed.');
+      }
+
+      function requestDeleteIdea(ideaId) {
+        const idea = vault.ideas.find(function (i) { return i.id === ideaId; });
+        if (!idea) return;
+        openConfirmModal(
+          'Delete Spark?',
+          'Remove "' + idea.title + '" from your vault? You can still undo right after deleting.',
+          [
+            { label: 'Cancel', className: 'btn-secondary' },
+            {
+              label: 'Delete Idea',
+              className: 'btn-danger',
+              onClick: function () { performDeleteIdea(ideaId); }
+            }
+          ]
+        );
+      }
+
+      function performDeleteIdea(ideaId) {
+        const idx = vault.ideas.findIndex(function (i) { return i.id === ideaId; });
+        if (idx === -1) return;
+        const removed = vault.ideas.splice(idx, 1)[0];
+        lastDeletedIdea = { idea: removed, index: idx };
+        saveVault(true);
+        renderAll();
+        showToast('Deleted "' + removed.title + '"', {
+          actionLabel: 'Undo',
+          duration: 6000,
+          onAction: function () {
+            if (!lastDeletedIdea) return;
+            vault.ideas.splice(Math.min(lastDeletedIdea.index, vault.ideas.length), 0, lastDeletedIdea.idea);
+            lastDeletedIdea = null;
+            saveVault(true);
+            renderAll();
+            showToast('Spark restored to vault.');
+          }
+        });
+      }
+
+      async function triggerReevaluate(ideaId, buttonEl) {
+        const idea = vault.ideas.find(function (i) { return i.id === ideaId; });
+        if (!idea) return;
+
+        if ((settings.geminiApiKey || '').trim()) {
+          if (buttonEl) {
+            buttonEl.disabled = true;
+            buttonEl.innerHTML = '<span class="spinner"></span> Evaluating...';
+          }
+          try {
+            const res = await reevaluateIdeaWithAI(idea);
+            const oldScore = idea.feasibility;
+            const delta = res.feasibility - oldScore;
+            const deltaStr = delta === 0 ? 'unchanged' : (delta > 0 ? '+' + delta + '%' : delta + '%');
+            idea.feasibility = res.feasibility;
+            idea.feasibilityRationale = res.feasibilityRationale;
+            idea.aiEnriched = true;
+            appendLog(idea, 'feasibility', 'AI Feasibility re-evaluated: ' + oldScore + '% → ' + res.feasibility + '% (' + deltaStr + ') — ' + res.feasibilityRationale);
+
+            if (res.patentPotential !== idea.patentPotential) {
+              idea.patentPotential = res.patentPotential;
+              if (res.patentNote) idea.patentNote = res.patentNote;
+              appendLog(idea, 'patent', res.patentPotential
+                ? 'AI Patent Radar flagged Patent Potential during re-evaluation.'
+                : 'AI Patent Radar cleared Patent Potential flag during re-evaluation.');
+            } else if (res.patentPotential && res.patentNote) {
+              idea.patentNote = res.patentNote;
+            }
+
+            saveVault(true);
+            renderAll();
+            showToast('Feasibility updated: ' + oldScore + '% → ' + res.feasibility + '%');
+            return;
+          } catch (err) {
+            showToast('Gemini offline or error — opening manual re-evaluation.');
+          } finally {
+            if (buttonEl) buttonEl.disabled = false;
+          }
+        }
+
+        // Offline / Manual Re-Evaluation Modal
+        document.getElementById('reevalIdeaId').value = idea.id;
+        document.getElementById('reevalContextText').textContent =
+          'Current score for "' + idea.title + '" is ' + idea.feasibility + '%. Adjust based on new technology, skills, or resources—the change will be timestamped in the Evolution Log.';
+        const range = document.getElementById('reevalRange');
+        range.value = idea.feasibility;
+        document.getElementById('reevalRangeVal').textContent = idea.feasibility + '%';
+        document.getElementById('reevalRationaleInput').value = idea.feasibilityRationale || '';
+        openModal('reevalModal');
+      }
+
+      function openEditModal(ideaId) {
+        const idea = vault.ideas.find(function (i) { return i.id === ideaId; });
+        if (!idea) return;
+        document.getElementById('editIdeaId').value = idea.id;
+        document.getElementById('editTitleInput').value = idea.title;
+        document.getElementById('editGenreSelect').value = idea.genre;
+        document.getElementById('editRawInput').value = idea.rawText;
+        document.getElementById('editFeasRange').value = idea.feasibility;
+        document.getElementById('editFeasValue').textContent = idea.feasibility + '%';
+        document.getElementById('editFeasRationale').value = idea.feasibilityRationale || '';
+        document.getElementById('editPatentToggle').checked = Boolean(idea.patentPotential);
+        document.getElementById('editPatentNote').value = idea.patentNote || '';
+        openModal('editModal');
+      }
+
+      function buildIdeaEmailBody(idea) {
+        const logSummary = (idea.evolutionLog || []).slice(0, 6).map(function (ev) {
+          return '- [' + formatTimestamp(ev.timestamp) + '] ' + ev.summary;
+        }).join('\n');
+
+        return [
+          'KHAYALGAH SPARK BRIEF',
+          '=====================',
+          'Title: ' + idea.title,
+          'Genre: ' + idea.genre,
+          'Patentable: ' + (idea.patentPotential ? 'Yes — ' + (idea.patentNote || 'Flagged for IP review') : 'No'),
+          'Pipeline Stage: ' + idea.status,
+          'Captured: ' + formatTimestamp(idea.createdAt),
+          'Feasibility: ' + idea.feasibility + '% — ' + idea.feasibilityRationale,
+          '',
+          'RAW SPARK:',
+          idea.rawText,
+          '',
+          "LYRA'S CO-PILOT NOTES:",
+          idea.lyraNotes ? idea.lyraNotes : '(No notes yet)',
+          '',
+          'RECENT EVOLUTION LOG:',
+          logSummary || '(No entries)'
+        ].join('\n');
+      }
+
+      function buildGmailHref(idea) {
+        const to = encodeURIComponent((settings.gmailAddress || '').trim());
+        const subject = encodeURIComponent('[KHAYALGAH] ' + idea.title);
+        const body = encodeURIComponent(buildIdeaEmailBody(idea));
+        return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + subject + '&body=' + body;
+      }
+
+      function buildMailtoHref(idea) {
+        const to = encodeURIComponent((settings.gmailAddress || '').trim());
+        const subject = encodeURIComponent('[KHAYALGAH] ' + idea.title);
+        const body = encodeURIComponent(buildIdeaEmailBody(idea));
+        return 'mailto:' + to + '?subject=' + subject + '&body=' + body;
+      }
+
+      function copyTextFallback(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            execCopy(text);
+          });
+        }
+        execCopy(text);
+        return Promise.resolve();
+      }
+
+      function execCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Filtering & Sorting
+      function getFilteredIdeas() {
+        const q = filterState.search.trim().toLowerCase();
+        const filtered = vault.ideas.filter(function (idea) {
+          if (filterState.genre !== 'ALL' && idea.genre !== filterState.genre) return false;
+          if (filterState.status !== 'ALL' && idea.status !== filterState.status) return false;
+          if (q) {
+            const haystack = [
+              idea.title,
+              idea.rawText,
+              idea.genre,
+              idea.status,
+              idea.feasibilityRationale,
+              idea.patentNote,
+              idea.lyraNotes
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          if (filterState.sort === 'feasibility') {
+            return (b.feasibility || 0) - (a.feasibility || 0);
+          }
+          if (filterState.sort === 'updated') {
+            return new Date(b.updatedAt || b.createdAt).getTime() - new Date(a.updatedAt || a.createdAt).getTime();
+          }
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        });
+        return filtered;
+      }
+
+      // Rendering Functions
+      function renderStats() {
+        const ideas = vault.ideas;
+        const total = ideas.length;
+        const patentCount = ideas.filter(function (i) { return i.patentPotential; }).length;
+        const realizedCount = ideas.filter(function (i) { return i.status === 'Realized'; }).length;
+        const avgFeas = total > 0
+          ? Math.round(ideas.reduce(function (sum, i) { return sum + (Number(i.feasibility) || 0); }, 0) / total)
+          : 0;
+
+        document.getElementById('statTotal').textContent = String(total);
+        document.getElementById('statPatent').textContent = String(patentCount);
+        document.getElementById('statAvgFeas').textContent = avgFeas + '%';
+        document.getElementById('statRealized').textContent = String(realizedCount);
+      }
+
+      function renderFilterPills() {
+        const genreContainer = document.getElementById('genrePills');
+        const statusContainer = document.getElementById('statusPills');
+
+        const genreCounts = {};
+        const statusCounts = {};
+        vault.ideas.forEach(function (idea) {
+          genreCounts[idea.genre] = (genreCounts[idea.genre] || 0) + 1;
+          statusCounts[idea.status] = (statusCounts[idea.status] || 0) + 1;
+        });
+
+        let gHtml = '<span class="pills-row-label">Genre</span>';
+        gHtml += '<button type="button" class="filter-pill' + (filterState.genre === 'ALL' ? ' active' : '') + '" data-genre="ALL">All <span class="pill-count">' + vault.ideas.length + '</span></button>';
+        GENRES.forEach(function (g) {
+          const count = genreCounts[g] || 0;
+          gHtml += '<button type="button" class="filter-pill' + (filterState.genre === g ? ' active' : '') + '" data-genre="' + escapeHtml(g) + '">' + escapeHtml(g) + ' <span class="pill-count">' + count + '</span></button>';
+        });
+        genreContainer.innerHTML = gHtml;
+
+        let sHtml = '<span class="pills-row-label">Stage</span>';
+        sHtml += '<button type="button" class="filter-pill' + (filterState.status === 'ALL' ? ' active' : '') + '" data-status="ALL">All Stages</button>';
+        STAGES.forEach(function (st) {
+          const count = statusCounts[st] || 0;
+          sHtml += '<button type="button" class="filter-pill' + (filterState.status === st ? ' active' : '') + '" data-status="' + escapeHtml(st) + '">' + escapeHtml(st) + ' <span class="pill-count">' + count + '</span></button>';
+        });
+        statusContainer.innerHTML = sHtml;
+      }
+
+      function renderVaultGrid() {
+        const grid = document.getElementById('vaultGrid');
+        const items = getFilteredIdeas();
+
+        if (items.length === 0) {
+          const hasFilters = filterState.search || filterState.genre !== 'ALL' || filterState.status !== 'ALL';
+          grid.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-urdu" lang="ur">خیال گاہ</div>' +
+              '<h3 class="empty-title">' + (hasFilters ? 'No sparks match these filters' : 'Your sanctuary awaits its first spark') + '</h3>' +
+              '<p class="empty-desc">' + (hasFilters
+                ? 'Try clearing a filter pill or broadening your search to reveal your archived ideas.'
+                : 'Capture any raw invention, couplet, story seed, or business hunch in the bar above.') + '</p>' +
+              (hasFilters ? '<button type="button" id="resetFiltersBtn" class="btn-secondary" style="margin-top:6px;">Reset All Filters</button>' : '') +
+            '</div>';
+          return;
+        }
+
+        const html = items.map(function (idea) {
+          const tier = getFeasibilityTier(idea.feasibility);
+          const stageIdx = STAGES.indexOf(idea.status);
+          const isLogOpen = expandedLogs.has(idea.id);
+          const logCount = (idea.evolutionLog || []).length;
+          const gmailHref = buildGmailHref(idea);
+
+          const stageButtonsHtml = STAGES.map(function (st, idx) {
+            const isActive = st === idea.status;
+            const isPassed = idx < stageIdx;
+            const cls = 'stage-btn' + (isActive ? ' active' : (isPassed ? ' passed' : '')) + (isActive && st === 'Realized' ? ' realized' : '');
+            return '<button type="button" class="' + cls + '" data-action="set-stage" data-id="' + escapeHtml(idea.id) + '" data-stage="' + escapeHtml(st) + '">' + escapeHtml(st) + '</button>';
+          }).join('');
+
+          const logItemsHtml = (idea.evolutionLog || []).map(function (ev) {
+            return '<li class="evolution-entry">' +
+              '<span class="evolution-time">' + escapeHtml(formatTimestamp(ev.timestamp)) + '</span>' +
+              '<span class="evolution-text">' + escapeHtml(ev.summary) + '</span>' +
+            '</li>';
+          }).join('');
+
+          const patentInlineBadgeHtml = idea.patentPotential
+            ? '<button type="button" class="patent-badge patent-badge-btn" data-action="toggle-patent" data-id="' + escapeHtml(idea.id) + '" title="Marked Patentable — tap to toggle">' +
+                '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L14.8 8.2L21.5 9L16.5 13.6L17.9 20.2L12 16.9L6.1 20.2L7.5 13.6L2.5 9L9.2 8.2L12 2Z"/></svg>' +
+                'Patentable' +
+              '</button>'
+            : '<button type="button" class="non-patent-badge" data-action="toggle-patent" data-id="' + escapeHtml(idea.id) + '" title="Marked Non-Patentable — tap to flag as Patentable">' +
+                'Non-Patentable' +
+              '</button>';
+
+          const patentCalloutHtml = idea.patentPotential
+            ? '<div class="patent-callout">' +
+                '<div class="patent-callout-head">' +
+                  '<span class="patent-callout-title">' +
+                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
+                    'Patentability Note' +
+                  '</span>' +
+                  '<button type="button" class="mini-text-btn" data-action="edit" data-id="' + escapeHtml(idea.id) + '">Edit Note</button>' +
+                '</div>' +
+                '<p class="patent-callout-text">' + escapeHtml(idea.patentNote || 'Document concrete technical implementation steps to evaluate patentability.') + '</p>' +
+              '</div>'
+            : '';
+
+          return (
+            '<article class="spark-card' + (idea.patentPotential ? ' patent-highlight' : '') + '" data-card-id="' + escapeHtml(idea.id) + '">' +
+              '<div class="card-top-row">' +
+                '<div class="card-badges">' +
+                  '<span class="genre-badge">' + escapeHtml(idea.genre) + '</span>' +
+                '</div>' +
+                '<div class="card-actions">' +
+                  '<button type="button" class="card-icon-btn" data-action="edit" data-id="' + escapeHtml(idea.id) + '" title="Edit Spark Details" aria-label="Edit spark">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="card-title-block">' +
+                '<div class="card-title-line">' +
+                  '<h2 class="card-title" dir="auto">' + escapeHtml(idea.title) + '</h2>' +
+                  patentInlineBadgeHtml +
+                '</div>' +
+                '<div class="card-timestamp">' +
+                  '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+                  '<span>' + escapeHtml(formatTimestamp(idea.createdAt)) + '</span>' +
+                '</div>' +
+              '</div>' +
+
+              '<p class="card-body-text" dir="auto">' + escapeHtml(idea.rawText) + '</p>' +
+
+              '<div class="feasibility-box">' +
+                '<div class="feasibility-header">' +
+                  '<div class="feasibility-score-wrap">' +
+                    '<span class="feasibility-label">Feasibility</span>' +
+                    '<span class="feasibility-pct ' + tier + '">' + escapeHtml(idea.feasibility) + '%</span>' +
+                  '</div>' +
+                  '<button type="button" class="reeval-btn" data-action="reevaluate" data-id="' + escapeHtml(idea.id) + '">' +
+                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>' +
+                    'Re-Evaluate Feasibility' +
+                  '</button>' +
+                '</div>' +
+                '<div class="feasibility-track"><div class="feasibility-fill ' + tier + '" style="width:' + Math.max(0, Math.min(100, Number(idea.feasibility) || 0)) + '%;"></div></div>' +
+                '<p class="feasibility-rationale">' + escapeHtml(idea.feasibilityRationale || '') + '</p>' +
+              '</div>' +
+
+              patentCalloutHtml +
+
+              '<div class="pipeline-block">' +
+                '<div class="section-mini-label"><span>Progress Pipeline</span></div>' +
+                '<div class="pipeline-steps" role="group" aria-label="Progress status">' + stageButtonsHtml + '</div>' +
+              '</div>' +
+
+              '<div class="lyra-box">' +
+                '<div class="lyra-header">' +
+                  '<span class="lyra-title">' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>' +
+                    "Lyra's Co-Pilot Notes" +
+                  '</span>' +
+                  '<div class="lyra-actions">' +
+                    '<span class="saved-indicator" data-saved-for="' + escapeHtml(idea.id) + '">Saved</span>' +
+                    '<button type="button" class="mini-text-btn" data-action="draft-lyra" data-id="' + escapeHtml(idea.id) + '" title="Draft an action plan for this spark">Draft Plan</button>' +
+                  '</div>' +
+                '</div>' +
+                '<textarea class="lyra-textarea" dir="auto" data-lyra-id="' + escapeHtml(idea.id) + '" placeholder="Action plan, technical refinements, experiments, or next steps...">' + escapeHtml(idea.lyraNotes || '') + '</textarea>' +
+              '</div>' +
+
+              '<div class="card-footer-row">' +
+                '<button type="button" class="log-toggle-btn" data-action="toggle-log" data-id="' + escapeHtml(idea.id) + '" aria-expanded="' + (isLogOpen ? 'true' : 'false') + '">' +
+                  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>' +
+                  'Evolution Log (' + logCount + ')' +
+                  '<svg class="log-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>' +
+                '</button>' +
+                '<div class="footer-right-actions">' +
+                  '<a class="gmail-btn" href="' + gmailHref + '" target="_blank" rel="noopener noreferrer" data-action="gmail-bridge" data-id="' + escapeHtml(idea.id) + '">' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>' +
+                    'Log to Gmail' +
+                  '</a>' +
+                  '<button type="button" class="delete-card-btn" data-action="delete" data-id="' + escapeHtml(idea.id) + '" aria-label="Delete idea">' +
+                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>' +
+                    'Delete' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="evolution-drawer' + (isLogOpen ? ' open' : '') + '">' +
+                '<ul class="evolution-list">' + logItemsHtml + '</ul>' +
+                '<form class="quick-log-form" data-log-form="' + escapeHtml(idea.id) + '">' +
+                  '<input type="text" class="quick-log-input" placeholder="Append a timestamped milestone or reflection..." />' +
+                  '<button type="submit" class="quick-log-submit">Log</button>' +
+                '</form>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.innerHTML = html;
+      }
+
+      function updateHeaderStatusIndicators() {
+        const hasKey = Boolean((settings.geminiApiKey || '').trim());
+        const aiBadge = document.getElementById('aiModeBadge');
+        const aiKeyTag = document.getElementById('aiKeyStatusTag');
+        if (aiBadge) {
+          aiBadge.className = 'ai-mode-badge' + (hasKey ? ' live' : '');
+          aiBadge.textContent = hasKey ? ('Gemini AI Active · ' + (settings.geminiModel || 'gemini-3.5-flash-lite')) : 'Offline Engine · Add Gemini Key';
+        }
+        if (aiKeyTag) {
+          aiKeyTag.textContent = hasKey ? 'Connected' : 'Offline Mode';
+          aiKeyTag.style.color = hasKey ? 'var(--emerald)' : 'var(--text-secondary)';
+        }
+
+        const lockBtn = document.getElementById('lockNowBtn');
+        const lockLabel = document.getElementById('lockBtnLabel');
+        const pinBadge = document.getElementById('pinStatusBadge');
+        const pinArmed = Boolean(settings.pinEnabled && settings.pinHash);
+        if (lockBtn) {
+          lockBtn.classList.toggle('armed', pinArmed);
+          lockBtn.title = pinArmed ? 'Lock Sanctuary now (4-Digit PIN active)' : 'Set up 4-Digit PIN Lock';
+        }
+        if (lockLabel) lockLabel.textContent = pinArmed ? 'Lock' : 'Set PIN';
+        if (pinBadge) {
+          pinBadge.textContent = pinArmed ? 'Enabled' : 'Disabled';
+          pinBadge.style.color = pinArmed ? 'var(--emerald)' : 'var(--text-muted)';
+        }
+
+        const gdriveBadge = document.getElementById('gdriveConnBadge');
+        if (gdriveBadge) {
+          const connected = Boolean(gdriveAccessToken && Date.now() < gdriveTokenExpiry);
+          gdriveBadge.textContent = connected ? 'Connected' : (settings.gdriveClientId ? 'Ready to Connect' : 'Not Connected');
+          gdriveBadge.style.color = connected ? 'var(--emerald)' : 'var(--text-muted)';
+        }
+
+        const gistBadge = document.getElementById('gistConnBadge');
+        if (gistBadge) {
+          gistBadge.textContent = settings.gistToken ? (settings.gistId ? 'Linked' : 'Token Saved') : 'Idle';
+          gistBadge.style.color = settings.gistToken ? 'var(--emerald)' : 'var(--text-muted)';
+        }
+
+        updateSyncPill('idle');
+      }
+
+      function updateSyncPill(state, customText) {
+        const dot = document.getElementById('syncDot');
+        const label = document.getElementById('syncLabel');
+        if (!dot || !label) return;
+        dot.className = 'sync-dot' + (state === 'syncing' ? ' syncing' : state === 'error' ? ' error' : '');
+        if (customText) {
+          label.textContent = customText;
+          return;
+        }
+        if (settings.lastSyncedAt && settings.lastSyncTarget) {
+          label.textContent = settings.lastSyncTarget + ' · ' + formatShortTime(settings.lastSyncedAt);
+        } else {
+          label.textContent = 'Local Vault';
+        }
+      }
+
+      function renderAll() {
+        renderStats();
+        renderFilterPills();
+        renderVaultGrid();
+        updateHeaderStatusIndicators();
+      }
+
+      // Google Drive Sync (Google Identity Services + Drive v3 REST API)
+      function loadGsiScript() {
+        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+          return Promise.resolve();
+        }
+        if (gsiScriptPromise) return gsiScriptPromise;
+        gsiScriptPromise = new Promise(function (resolve, reject) {
+          const s = document.createElement('script');
+          s.src = 'https://accounts.google.com/gsi/client';
+          s.async = true;
+          s.defer = true;
+          s.onload = function () { resolve(); };
+          s.onerror = function () {
+            gsiScriptPromise = null;
+            reject(new Error('Could not load Google Identity Services. Check internet connection.'));
+          };
+          document.head.appendChild(s);
+        });
+        return gsiScriptPromise;
+      }
+
+      async function requestGoogleDriveToken(silent) {
+        const clientId = (settings.gdriveClientId || '').trim();
+        if (!clientId) throw new Error('Add your Google OAuth Client ID in Settings first.');
+        await loadGsiScript();
+        return new Promise(function (resolve, reject) {
+          try {
+            const client = window.google.accounts.oauth2.initTokenClient({
+              client_id: clientId,
+              scope: 'https://www.googleapis.com/auth/drive.file',
+              callback: function (resp) {
+                if (resp && resp.access_token) {
+                  gdriveAccessToken = resp.access_token;
+                  gdriveTokenExpiry = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
+                  updateHeaderStatusIndicators();
+                  resolve(resp.access_token);
+                } else {
+                  reject(new Error((resp && resp.error) || 'Google authorization cancelled.'));
+                }
+              }
+            });
+            client.requestAccessToken({ prompt: silent ? '' : 'consent' });
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function findDriveVaultFileId(token) {
+        try {
+          const q = encodeURIComponent("name = '" + DRIVE_FILE_NAME + "' and trashed = false");
+          const res = await fetch('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id,name,modifiedTime)', {
+            headers: { Authorization: 'Bearer ' + token }
+          });
+          if (!res.ok) throw new Error('Drive search failed (' + res.status + ')');
+          const data = await res.json();
+          return (data.files && data.files[0]) ? data.files[0].id : null;
+        } catch (err) {
+          throw new Error('Unable to query Google Drive: ' + (err && err.message ? err.message : 'network error'));
+        }
+      }
+
+      async function pushVaultToGoogleDrive(silent) {
+        try {
+          let token = gdriveAccessToken;
+          if (!token || Date.now() >= gdriveTokenExpiry) {
+            if (silent) return;
+            token = await requestGoogleDriveToken(false);
+          }
+          updateSyncPill('syncing', 'Syncing Drive...');
+          let fileId = settings.gdriveFileId || await findDriveVaultFileId(token);
+
+          const metadata = { name: DRIVE_FILE_NAME, mimeType: 'application/json' };
+          const boundary = 'khayalgah_boundary_' + Date.now();
+          const body =
+            '--' + boundary + '\r\n' +
+            'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
+            JSON.stringify(metadata) + '\r\n' +
+            '--' + boundary + '\r\n' +
+            'Content-Type: application/json\r\n\r\n' +
+            JSON.stringify(vault, null, 2) + '\r\n' +
+            '--' + boundary + '--';
+
+          const url = fileId
+            ? 'https://www.googleapis.com/upload/drive/v3/files/' + encodeURIComponent(fileId) + '?uploadType=multipart'
+            : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+          const method = fileId ? 'PATCH' : 'POST';
+
+          const res = await fetch(url, {
+            method: method,
+            headers: {
+              Authorization: 'Bearer ' + token,
+              'Content-Type': 'multipart/related; boundary=' + boundary
+            },
+            body: body
+          });
+          if (!res.ok) throw new Error('Drive upload failed (' + res.status + ')');
+          const result = await res.json();
+          if (result && result.id) settings.gdriveFileId = result.id;
+          settings.lastSyncedAt = new Date().toISOString();
+          settings.lastSyncTarget = 'Drive Synced';
+          saveSettings();
+          if (!silent) showToast('Synced to Google Drive (' + DRIVE_FILE_NAME + ')');
+        } catch (err) {
+          updateSyncPill('error', 'Drive Error');
+          if (!silent) showToast('Google Drive sync failed: ' + err.message);
+        }
+      }
+
+      async function pullVaultFromGoogleDrive() {
+        try {
+          let token = gdriveAccessToken;
+          if (!token || Date.now() >= gdriveTokenExpiry) {
+            token = await requestGoogleDriveToken(false);
+          }
+          updateSyncPill('syncing', 'Pulling Drive...');
+          const fileId = settings.gdriveFileId || await findDriveVaultFileId(token);
+          if (!fileId) {
+            updateSyncPill('idle');
+            showToast('No ' + DRIVE_FILE_NAME + ' found in Google Drive yet.');
+            return;
+          }
+          settings.gdriveFileId = fileId;
+          const res = await fetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(fileId) + '?alt=media', {
+            headers: { Authorization: 'Bearer ' + token }
+          });
+          if (!res.ok) throw new Error('Drive download failed (' + res.status + ')');
+          const remote = await res.json();
+          mergeRemoteVault(remote, 'Google Drive');
+          settings.lastSyncedAt = new Date().toISOString();
+          settings.lastSyncTarget = 'Drive Synced';
+          saveSettings();
+        } catch (err) {
+          updateSyncPill('error', 'Drive Error');
+          showToast('Pull from Google Drive failed: ' + err.message);
+        }
+      }
+
+      // Secret GitHub Gist Sync
+      async function pushVaultToGist(silent) {
+        const token = (settings.gistToken || '').trim();
+        if (!token) {
+          if (!silent) showToast('Add a GitHub Personal Access Token (gist scope) first.');
+          return;
+        }
+        try {
+          updateSyncPill('syncing', 'Syncing Gist...');
+          const gistId = (settings.gistId || '').trim();
+          const url = gistId ? 'https://api.github.com/gists/' + encodeURIComponent(gistId) : 'https://api.github.com/gists';
+          const method = gistId ? 'PATCH' : 'POST';
+          const payload = {
+            description: 'KhayalGah Private Idea Vault (Live Sync)',
+            files: {}
+          };
+          payload.files[DRIVE_FILE_NAME] = { content: JSON.stringify(vault, null, 2) };
+          if (!gistId) payload.public = false;
+
+          const res = await fetch(url, {
+            method: method,
+            headers: {
+              Authorization: 'Bearer ' + token,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('GitHub API returned ' + res.status);
+          const data = await res.json();
+          if (data && data.id) {
+            settings.gistId = data.id;
+            const gistIdInput = document.getElementById('gistIdInput');
+            if (gistIdInput) gistIdInput.value = data.id;
+          }
+          settings.lastSyncedAt = new Date().toISOString();
+          settings.lastSyncTarget = 'Gist Synced';
+          saveSettings();
+          if (!silent) showToast('Synced to Secret GitHub Gist!');
+        } catch (err) {
+          updateSyncPill('error', 'Gist Error');
+          if (!silent) showToast('Gist sync failed: ' + err.message);
+        }
+      }
+
+      async function pullVaultFromGist() {
+        const token = (settings.gistToken || '').trim();
+        const gistId = (settings.gistId || '').trim();
+        if (!token || !gistId) {
+          showToast('Enter both GitHub Token and Secret Gist ID to pull.');
+          return;
+        }
+        try {
+          updateSyncPill('syncing', 'Pulling Gist...');
+          const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId), {
+            headers: {
+              Authorization: 'Bearer ' + token,
+              Accept: 'application/vnd.github+json'
+            }
+          });
+          if (!res.ok) throw new Error('GitHub API returned ' + res.status);
+          const data = await res.json();
+          const fileObj = data.files && (data.files[DRIVE_FILE_NAME] || Object.values(data.files)[0]);
+          if (!fileObj || !fileObj.content) throw new Error('Vault JSON not found inside Gist.');
+          const remote = JSON.parse(fileObj.content);
+          mergeRemoteVault(remote, 'Secret Gist');
+          settings.lastSyncedAt = new Date().toISOString();
+          settings.lastSyncTarget = 'Gist Synced';
+          saveSettings();
+        } catch (err) {
+          updateSyncPill('error', 'Gist Error');
+          showToast('Pull from Gist failed: ' + err.message);
+        }
+      }
+
+      function mergeRemoteVault(remote, sourceLabel) {
+        if (!remote || !Array.isArray(remote.ideas)) {
+          showToast('Invalid vault file from ' + sourceLabel + '.');
+          return;
+        }
+        const byId = new Map();
+        vault.ideas.forEach(function (i) { byId.set(i.id, i); });
+        let added = 0;
+        let updated = 0;
+        remote.ideas.forEach(function (ri) {
+          if (!ri || !ri.id) return;
+          const local = byId.get(ri.id);
+          if (!local) {
+            byId.set(ri.id, ri);
+            added++;
+          } else {
+            const rt = new Date(ri.updatedAt || ri.createdAt || 0).getTime();
+            const lt = new Date(local.updatedAt || local.createdAt || 0).getTime();
+            if (rt > lt) {
+              byId.set(ri.id, ri);
+              updated++;
+            }
+          }
+        });
+        vault.ideas = Array.from(byId.values());
+        saveVault(false);
+        renderAll();
+        showToast('Merged from ' + sourceLabel + ': +' + added + ' new, ' + updated + ' updated.');
+      }
+
+      function scheduleAutoSync() {
+        if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = setTimeout(function () {
+          if (settings.gdriveAutoSync && gdriveAccessToken && Date.now() < gdriveTokenExpiry) {
+            pushVaultToGoogleDrive(true);
+          }
+          if (settings.gistAutoSync && (settings.gistToken || '').trim()) {
+            pushVaultToGist(true);
+          }
+        }, 900);
+      }
+
+      // JSON Export & Import
+      function exportVaultJson() {
+        const blob = new Blob([JSON.stringify(vault, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = DRIVE_FILE_NAME;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('Exported ' + DRIVE_FILE_NAME);
+      }
+
+      function handleImportFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const importedIdeas = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.ideas) ? parsed.ideas : null);
+            if (!importedIdeas) throw new Error('Missing ideas array');
+            const normalized = { version: 1, updatedAt: new Date().toISOString(), ideas: importedIdeas };
+            openConfirmModal(
+              'Import ' + importedIdeas.length + ' Sparks',
+              'Would you like to merge these sparks with your existing vault (keeping the newest version of each), or replace your entire local vault?',
+              [
+                { label: 'Cancel', className: 'btn-secondary' },
+                {
+                  label: 'Merge with Vault',
+                  className: 'btn-primary',
+                  onClick: function () { mergeRemoteVault(normalized, 'JSON Backup'); }
+                },
+                {
+                  label: 'Replace All',
+                  className: 'btn-danger',
+                  onClick: function () {
+                    vault = normalized;
+                    saveVault(true);
+                    renderAll();
+                    showToast('Vault replaced with ' + importedIdeas.length + ' sparks.');
+                  }
+                }
+              ]
+            );
+          } catch (err) {
+            showToast('Could not read JSON file: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // PIN Lock Screen Logic
+      function showPinLock() {
+        pinEntry = '';
+        updatePinDots();
+        document.getElementById('pinError').textContent = '';
+        document.getElementById('pinOverlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function hidePinLock() {
+        pinEntry = '';
+        document.getElementById('pinOverlay').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      function updatePinDots() {
+        const dots = document.querySelectorAll('#pinDots .pin-dot');
+        dots.forEach(function (d, i) {
+          d.classList.toggle('filled', i < pinEntry.length);
+        });
+      }
+
+      async function handlePinDigit(digit) {
+        if (pinEntry.length >= 4) return;
+        pinEntry += digit;
+        updatePinDots();
+        document.getElementById('pinError').textContent = '';
+        if (pinEntry.length === 4) {
+          const enteredHash = await hashPin(pinEntry);
+          if (enteredHash === settings.pinHash) {
+            hidePinLock();
+            showToast('Sanctuary unlocked.');
+          } else {
+            const dotsEl = document.getElementById('pinDots');
+            dotsEl.classList.remove('shake');
+            void dotsEl.offsetWidth;
+            dotsEl.classList.add('shake');
+            document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
+            setTimeout(function () {
+              pinEntry = '';
+              updatePinDots();
+            }, 420);
+          }
+        }
+      }
+
+      // Auto-resize composer textarea
+      function autoResizeTextarea(el) {
+        el.style.height = 'auto';
+        el.style.height = Math.min(280, Math.max(92, el.scrollHeight)) + 'px';
+      }
+
+      // Populate Settings Form Fields
+      function syncSettingsModalFields() {
+        document.getElementById('geminiKeyInput').value = settings.geminiApiKey || '';
+        document.getElementById('geminiModelSelect').value = settings.geminiModel || 'gemini-3.5-flash-lite';
+        document.getElementById('gdriveClientIdInput').value = settings.gdriveClientId || '';
+        document.getElementById('gdriveAutoSyncToggle').checked = Boolean(settings.gdriveAutoSync);
+        document.getElementById('gistTokenInput').value = settings.gistToken || '';
+        document.getElementById('gistIdInput').value = settings.gistId || '';
+        document.getElementById('gistAutoSyncToggle').checked = Boolean(settings.gistAutoSync);
+        document.getElementById('gmailAddressInput').value = settings.gmailAddress || '';
+        document.getElementById('newPinInput').value = '';
+        document.getElementById('confirmPinInput').value = '';
+        document.getElementById('autoLockSelect').value = String(settings.autoLockMinutes || 0);
+        document.getElementById('lockOnHideToggle').checked = Boolean(settings.lockOnHide);
+        updateHeaderStatusIndicators();
+      }
+
+      function switchSettingsTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+        });
+        document.querySelectorAll('.tab-pane').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-pane') === tabName);
+        });
+      }
+
+      // Voice / Speech-to-Text Capture
+      function updateVoiceUI(recording, statusText) {
+        const btn = document.getElementById('voiceBtn');
+        const txt = document.getElementById('voiceBtnText');
+        const bar = document.getElementById('voiceLiveBar');
+        const liveTxt = document.getElementById('voiceLiveText');
+        if (btn) {
+          btn.classList.toggle('recording', recording);
+          btn.setAttribute('aria-pressed', recording ? 'true' : 'false');
+        }
+        if (txt) txt.textContent = recording ? 'Stop Speaking' : 'Speak Idea';
+        if (bar) bar.classList.toggle('active', recording);
+        if (liveTxt && statusText) liveTxt.textContent = statusText;
+      }
+
+      function stopVoiceCapture() {
+        isRecordingVoice = false;
+        if (speechRecognition) {
+          try { speechRecognition.stop(); } catch (e) {}
+          speechRecognition = null;
+        }
+        updateVoiceUI(false);
+      }
+
+      function toggleVoiceCapture() {
+        if (isRecordingVoice) {
+          stopVoiceCapture();
+          showToast('Voice dictation stopped.');
+          return;
+        }
+
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          showToast('Speech-to-text requires Chrome, Edge, or Android Chrome.');
+          return;
+        }
+
+        try {
+          const input = document.getElementById('sparkInput');
+          voiceBaseText = input.value ? (input.value.trimEnd() + ' ') : '';
+          const rec = new SpeechRec();
+          rec.lang = settings.voiceLang || document.getElementById('voiceLangSelect').value || 'en-IN';
+          rec.continuous = true;
+          rec.interimResults = true;
+
+          let finalTranscript = '';
+
+          rec.onstart = function () {
+            isRecordingVoice = true;
+            updateVoiceUI(true, 'Listening (' + rec.lang + ')... speak your idea freely.');
+          };
+
+          rec.onresult = function (event) {
+            let interim = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const piece = event.results[i][0].transcript;
+              if (event.results[i].isFinal) {
+                finalTranscript += piece + ' ';
+              } else {
+                interim += piece;
+              }
+            }
+            input.value = (voiceBaseText + finalTranscript + interim).trimStart();
+            autoResizeTextarea(input);
+            if (interim) {
+              updateVoiceUI(true, 'Hearing: "' + interim.trim().slice(-60) + '"');
+            } else {
+              updateVoiceUI(true, 'Listening (' + rec.lang + ')... tap Stop when finished.');
+            }
+          };
+
+          rec.onerror = function (event) {
+            const err = event && event.error ? event.error : 'unknown';
+            stopVoiceCapture();
+            if (err === 'not-allowed' || err === 'service-not-allowed') {
+              showToast('Microphone permission blocked. Allow mic access in browser settings or open directly in Chrome.');
+            } else if (err === 'no-speech') {
+              showToast('No speech detected. Tap Speak Idea to try again.');
+            } else if (err !== 'aborted') {
+              showToast('Voice input stopped (' + err + ').');
+            }
+          };
+
+          rec.onend = function () {
+            if (isRecordingVoice) {
+              isRecordingVoice = false;
+              speechRecognition = null;
+              updateVoiceUI(false);
+            }
+          };
+
+          speechRecognition = rec;
+          rec.start();
+        } catch (err) {
+          stopVoiceCapture();
+          showToast('Could not start microphone: ' + (err && err.message ? err.message : 'unavailable'));
+        }
+      }
+
+      // Inactivity Auto-Lock Timer
+      function resetIdleLockTimer() {
+        if (idleLockTimer) {
+          clearTimeout(idleLockTimer);
+          idleLockTimer = null;
+        }
+        const mins = Number(settings.autoLockMinutes) || 0;
+        if (mins > 0 && settings.pinEnabled && settings.pinHash) {
+          idleLockTimer = setTimeout(function () {
+            const overlay = document.getElementById('pinOverlay');
+            if (overlay && !overlay.classList.contains('active')) {
+              showPinLock();
+            }
+          }, mins * 60 * 1000);
+        }
+      }
+
+      // Event Binding
+      function bindEvents() {
+        // Capture Form
+        const sparkInput = document.getElementById('sparkInput');
+        document.getElementById('captureForm').addEventListener('submit', handleCaptureSpark);
+        sparkInput.addEventListener('input', function () { autoResizeTextarea(sparkInput); });
+        sparkInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && (!e.shiftKey || e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            document.getElementById('captureForm').requestSubmit();
+          }
+        });
+
+        // Header Controls
+        document.getElementById('themeToggleBtn').addEventListener('click', function () {
+          settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+          applyTheme(settings.theme);
+          saveSettings();
+          showToast(settings.theme === 'dark' ? 'Midnight Sanctuary theme' : 'Warm Parchment theme');
+        });
+
+        document.getElementById('openSettingsBtn').addEventListener('click', function () {
+          syncSettingsModalFields();
+          switchSettingsTab('ai');
+          openModal('settingsModal');
+        });
+
+        document.getElementById('aiModeBadge').addEventListener('click', function () {
+          syncSettingsModalFields();
+          switchSettingsTab('ai');
+          openModal('settingsModal');
+        });
+
+        document.getElementById('syncStatusBtn').addEventListener('click', function () {
+          syncSettingsModalFields();
+          switchSettingsTab('sync');
+          openModal('settingsModal');
+        });
+
+        document.getElementById('lockNowBtn').addEventListener('click', function () {
+          if (settings.pinEnabled && settings.pinHash) {
+            showPinLock();
+          } else {
+            syncSettingsModalFields();
+            switchSettingsTab('security');
+            openModal('settingsModal');
+          }
+        });
+
+        document.getElementById('privacyBlurBtn').addEventListener('click', function () {
+          const active = document.body.classList.toggle('privacy-blurred');
+          this.classList.toggle('active-privacy', active);
+          showToast(active ? 'Privacy Veil ON — hover any card to peek.' : 'Privacy Veil OFF.');
+        });
+
+        // Speech-to-Text Controls
+        const voiceLangSelect = document.getElementById('voiceLangSelect');
+        if (voiceLangSelect) {
+          voiceLangSelect.value = settings.voiceLang || 'en-IN';
+          voiceLangSelect.addEventListener('change', function (e) {
+            settings.voiceLang = e.target.value;
+            saveSettings();
+            if (isRecordingVoice) {
+              stopVoiceCapture();
+              toggleVoiceCapture();
+            }
+          });
+        }
+        document.getElementById('voiceBtn').addEventListener('click', toggleVoiceCapture);
+
+        // Security Auto-Lock Listeners
+        document.getElementById('autoLockSelect').addEventListener('change', function (e) {
+          settings.autoLockMinutes = Number(e.target.value) || 0;
+          saveSettings();
+          resetIdleLockTimer();
+          showToast(settings.autoLockMinutes > 0
+            ? 'Auto-lock set to ' + settings.autoLockMinutes + ' minute(s).'
+            : 'Inactivity auto-lock disabled.');
+        });
+
+        document.getElementById('lockOnHideToggle').addEventListener('change', function (e) {
+          settings.lockOnHide = e.target.checked;
+          saveSettings();
+          showToast(settings.lockOnHide ? 'Will auto-lock when tab is hidden.' : 'Tab-switch auto-lock off.');
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden && settings.lockOnHide && settings.pinEnabled && settings.pinHash) {
+            showPinLock();
+          }
+        });
+
+        ['click', 'keydown', 'touchstart'].forEach(function (evtName) {
+          document.addEventListener(evtName, resetIdleLockTimer, { passive: true });
+        });
+
+        document.getElementById('statRealizedBtn').addEventListener('click', function () {
+          filterState.status = filterState.status === 'Realized' ? 'ALL' : 'Realized';
+          renderFilterPills();
+          renderVaultGrid();
+        });
+
+        // Search & Filters
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', function () {
+          filterState.search = searchInput.value;
+          clearSearchBtn.classList.toggle('hidden', !filterState.search);
+          renderVaultGrid();
+        });
+        clearSearchBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          filterState.search = '';
+          clearSearchBtn.classList.add('hidden');
+          renderVaultGrid();
+          searchInput.focus();
+        });
+
+
+
+        document.getElementById('sortSelect').addEventListener('change', function (e) {
+          filterState.sort = e.target.value;
+          renderVaultGrid();
+        });
+
+        document.getElementById('genrePills').addEventListener('click', function (e) {
+          const btn = e.target.closest('.filter-pill');
+          if (!btn) return;
+          filterState.genre = btn.getAttribute('data-genre') || 'ALL';
+          renderFilterPills();
+          renderVaultGrid();
+        });
+
+        document.getElementById('statusPills').addEventListener('click', function (e) {
+          const btn = e.target.closest('.filter-pill');
+          if (!btn) return;
+          filterState.status = btn.getAttribute('data-status') || 'ALL';
+          renderFilterPills();
+          renderVaultGrid();
+        });
+
+        // Delegated Vault Grid Events
+        const vaultGrid = document.getElementById('vaultGrid');
+        vaultGrid.addEventListener('click', async function (e) {
+          const resetBtn = e.target.closest('#resetFiltersBtn');
+          if (resetBtn) {
+            filterState = { search: '', genre: 'ALL', status: 'ALL', sort: filterState.sort };
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderFilterPills();
+            renderVaultGrid();
+            return;
+          }
+
+          const actionEl = e.target.closest('[data-action]');
+          if (!actionEl) return;
+          const action = actionEl.getAttribute('data-action');
+          const id = actionEl.getAttribute('data-id');
+
+          if (action === 'set-stage') {
+            updateIdeaStatus(id, actionEl.getAttribute('data-stage'));
+          } else if (action === 'toggle-patent') {
+            toggleIdeaPatentQuick(id);
+          } else if (action === 'edit') {
+            openEditModal(id);
+          } else if (action === 'delete') {
+            requestDeleteIdea(id);
+          } else if (action === 'reevaluate') {
+            await triggerReevaluate(id, actionEl);
+          } else if (action === 'toggle-log') {
+            if (expandedLogs.has(id)) expandedLogs.delete(id);
+            else expandedLogs.add(id);
+            renderVaultGrid();
+          } else if (action === 'gmail-bridge') {
+            const idea = vault.ideas.find(function (i) { return i.id === id; });
+            if (idea) {
+              copyTextFallback(buildIdeaEmailBody(idea));
+              showToast('Opened Gmail compose & copied brief.', {
+                actionLabel: 'Mail App',
+                duration: 5000,
+                onAction: function () {
+                  window.location.href = buildMailtoHref(idea);
+                }
+              });
+            }
+          } else if (action === 'draft-lyra') {
+            const idea = vault.ideas.find(function (i) { return i.id === id; });
+            if (!idea) return;
+            if ((settings.geminiApiKey || '').trim()) {
+              actionEl.disabled = true;
+              actionEl.textContent = 'Drafting...';
+              try {
+                const plan = await draftLyraPlanWithAI(idea);
+                if (plan) {
+                  idea.lyraNotes = idea.lyraNotes ? (idea.lyraNotes + '\n\n' + plan) : plan;
+                  appendLog(idea, 'ai', "Lyra drafted an updated Co-Pilot action plan.");
+                  saveVault(true);
+                  renderVaultGrid();
+                  showToast("Lyra's Co-Pilot plan drafted.");
+                }
+              } catch (err) {
+                showToast('Gemini error: ' + err.message);
+              } finally {
+                actionEl.disabled = false;
+                actionEl.textContent = 'Draft Plan';
+              }
+            } else {
+              const scaffold =
+                '1. Core hypothesis to validate: ' + idea.title + '\n' +
+                '2. Smallest weekend prototype / first draft step:\n' +
+                '3. Key open question or risk to resolve:';
+              idea.lyraNotes = idea.lyraNotes ? (idea.lyraNotes + '\n\n' + scaffold) : scaffold;
+              saveVault(true);
+              renderVaultGrid();
+              showToast('Added structured Co-Pilot template (add Gemini Key for AI plans).');
+            }
+          }
+        });
+
+        // Lyra Notes auto-save on blur & debounced input
+        let lyraTimer = null;
+        vaultGrid.addEventListener('input', function (e) {
+          const ta = e.target.closest('.lyra-textarea');
+          if (!ta) return;
+          const id = ta.getAttribute('data-lyra-id');
+          const idea = vault.ideas.find(function (i) { return i.id === id; });
+          if (!idea) return;
+          idea.lyraNotes = ta.value;
+          idea.updatedAt = new Date().toISOString();
+          if (lyraTimer) clearTimeout(lyraTimer);
+          lyraTimer = setTimeout(function () {
+            saveVault(true);
+            const ind = vaultGrid.querySelector('[data-saved-for="' + id + '"]');
+            if (ind) {
+              ind.classList.add('visible');
+              setTimeout(function () { ind.classList.remove('visible'); }, 1500);
+            }
+          }, 550);
+        });
+
+        // Manual Evolution Log quick entry
+        vaultGrid.addEventListener('submit', function (e) {
+          const form = e.target.closest('.quick-log-form');
+          if (!form) return;
+          e.preventDefault();
+          const id = form.getAttribute('data-log-form');
+          const input = form.querySelector('.quick-log-input');
+          const val = (input.value || '').trim();
+          if (!val) return;
+          const idea = vault.ideas.find(function (i) { return i.id === id; });
+          if (!idea) return;
+          appendLog(idea, 'edit', val);
+          saveVault(true);
+          renderVaultGrid();
+          showToast('Evolution entry logged.');
+        });
+
+        // Modal Close Handlers
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
+          backdrop.addEventListener('click', function (e) {
+            if (e.target === backdrop) closeModal(backdrop.id);
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach(function (m) { closeModal(m.id); });
+          }
+          // Keyboard support for PIN screen
+          const pinOpen = document.getElementById('pinOverlay').classList.contains('active');
+          if (pinOpen) {
+            if (/^[0-9]$/.test(e.key)) {
+              handlePinDigit(e.key);
+            } else if (e.key === 'Backspace') {
+              pinEntry = pinEntry.slice(0, -1);
+              updatePinDots();
+            } else if (e.key === 'Escape') {
+              pinEntry = '';
+              updatePinDots();
+            }
+          }
+        });
+
+        // Settings Tabs
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchSettingsTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        // Settings: AI Tab
+        document.getElementById('toggleKeyVisBtn').addEventListener('click', function () {
+          const inp = document.getElementById('geminiKeyInput');
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          this.textContent = isPwd ? 'Hide' : 'Show';
+        });
+
+        document.getElementById('saveAiSettingsBtn').addEventListener('click', function () {
+          settings.geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
+          settings.geminiModel = document.getElementById('geminiModelSelect').value;
+          saveSettings();
+          showToast(settings.geminiApiKey ? 'Gemini AI settings saved.' : 'Switched to offline local engine.');
+        });
+
+        document.getElementById('testGeminiBtn').addEventListener('click', async function () {
+          settings.geminiApiKey = document.getElementById('geminiKeyInput').value.trim();
+          settings.geminiModel = document.getElementById('geminiModelSelect').value;
+          saveSettings();
+          if (!settings.geminiApiKey) {
+            showToast('Enter a Gemini API key first.');
+            return;
+          }
+          const btn = this;
+          btn.disabled = true;
+          btn.textContent = 'Testing...';
+          try {
+            await callGeminiJson('Reply with JSON: {"status":"ok"}');
+            showToast('Gemini AI connection verified!');
+          } catch (err) {
+            showToast('Connection failed: ' + err.message);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Test Connection';
+          }
+        });
+
+        // Settings: Sync Tab
+        document.getElementById('gdriveAutoSyncToggle').addEventListener('change', function (e) {
+          settings.gdriveAutoSync = e.target.checked;
+          settings.gdriveClientId = document.getElementById('gdriveClientIdInput').value.trim();
+          saveSettings();
+        });
+
+        document.getElementById('connectGdriveBtn').addEventListener('click', async function () {
+          settings.gdriveClientId = document.getElementById('gdriveClientIdInput').value.trim();
+          settings.gdriveAutoSync = document.getElementById('gdriveAutoSyncToggle').checked;
+          saveSettings();
+          try {
+            await requestGoogleDriveToken(false);
+            showToast('Google Drive connected! Syncing vault...');
+            await pushVaultToGoogleDrive(false);
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+
+        document.getElementById('pushGdriveBtn').addEventListener('click', function () {
+          settings.gdriveClientId = document.getElementById('gdriveClientIdInput').value.trim();
+          saveSettings();
+          pushVaultToGoogleDrive(false);
+        });
+
+        document.getElementById('pullGdriveBtn').addEventListener('click', function () {
+          settings.gdriveClientId = document.getElementById('gdriveClientIdInput').value.trim();
+          saveSettings();
+          pullVaultFromGoogleDrive();
+        });
+
+        document.getElementById('gistAutoSyncToggle').addEventListener('change', function (e) {
+          settings.gistAutoSync = e.target.checked;
+          settings.gistToken = document.getElementById('gistTokenInput').value.trim();
+          settings.gistId = document.getElementById('gistIdInput').value.trim();
+          saveSettings();
+        });
+
+        document.getElementById('saveGistBtn').addEventListener('click', function () {
+          settings.gistToken = document.getElementById('gistTokenInput').value.trim();
+          settings.gistId = document.getElementById('gistIdInput').value.trim();
+          settings.gistAutoSync = document.getElementById('gistAutoSyncToggle').checked;
+          saveSettings();
+          pushVaultToGist(false);
+        });
+
+        document.getElementById('pullGistBtn').addEventListener('click', function () {
+          settings.gistToken = document.getElementById('gistTokenInput').value.trim();
+          settings.gistId = document.getElementById('gistIdInput').value.trim();
+          saveSettings();
+          pullVaultFromGist();
+        });
+
+        document.getElementById('saveGmailBtn').addEventListener('click', function () {
+          settings.gmailAddress = document.getElementById('gmailAddressInput').value.trim();
+          saveSettings();
+          renderVaultGrid();
+          showToast('Gmail Bridge recipient saved.');
+        });
+
+        // Settings: Security & PIN Tab
+        document.getElementById('enablePinBtn').addEventListener('click', async function () {
+          const p1 = document.getElementById('newPinInput').value.trim();
+          const p2 = document.getElementById('confirmPinInput').value.trim();
+          if (!/^\d{4}$/.test(p1)) {
+            showToast('PIN must be exactly 4 numeric digits.');
+            return;
+          }
+          if (p1 !== p2) {
+            showToast('PIN entries do not match.');
+            return;
+          }
+          settings.pinHash = await hashPin(p1);
+          settings.pinEnabled = true;
+          saveSettings();
+          document.getElementById('newPinInput').value = '';
+          document.getElementById('confirmPinInput').value = '';
+          showToast('4-Digit Sanctuary PIN enabled.');
+        });
+
+        document.getElementById('testLockBtn').addEventListener('click', function () {
+          if (!settings.pinEnabled || !settings.pinHash) {
+            showToast('Set and enable a 4-digit PIN first.');
+            return;
+          }
+          closeModal('settingsModal');
+          showPinLock();
+        });
+
+        document.getElementById('disablePinBtn').addEventListener('click', function () {
+          settings.pinEnabled = false;
+          settings.pinHash = '';
+          saveSettings();
+          showToast('PIN lock disabled.');
+        });
+
+        // PIN Keypad Events
+        document.getElementById('pinKeypad').addEventListener('click', function (e) {
+          const btn = e.target.closest('.pin-key');
+          if (!btn) return;
+          const digit = btn.getAttribute('data-digit');
+          const action = btn.getAttribute('data-action');
+          if (digit !== null) {
+            handlePinDigit(digit);
+          } else if (action === 'clear') {
+            pinEntry = '';
+            updatePinDots();
+            document.getElementById('pinError').textContent = '';
+          } else if (action === 'backspace') {
+            pinEntry = pinEntry.slice(0, -1);
+            updatePinDots();
+          }
+        });
+
+        document.getElementById('forgotPinBtn').addEventListener('click', function () {
+          openConfirmModal(
+            'Disable Sanctuary PIN Lock?',
+            'This will remove the 4-digit PIN lock on this browser while keeping all of your vaulted ideas intact.',
+            [
+              { label: 'Cancel', className: 'btn-secondary' },
+              {
+                label: 'Disable PIN Lock',
+                className: 'btn-danger',
+                onClick: function () {
+                  settings.pinEnabled = false;
+                  settings.pinHash = '';
+                  saveSettings();
+                  hidePinLock();
+                  showToast('PIN lock removed.');
+                }
+              }
+            ]
+          );
+        });
+
+        // Settings: Backup Tab
+        document.getElementById('exportJsonBtn').addEventListener('click', exportVaultJson);
+        document.getElementById('importJsonTriggerBtn').addEventListener('click', function () {
+          document.getElementById('importFileInput').click();
+        });
+        document.getElementById('importFileInput').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          handleImportFile(file);
+          e.target.value = '';
+        });
+
+
+
+        document.getElementById('clearVaultBtn').addEventListener('click', function () {
+          openConfirmModal(
+            'Clear Entire Vault?',
+            'All ideas stored locally in this browser will be permanently deleted. Consider exporting a JSON backup first.',
+            [
+              { label: 'Cancel', className: 'btn-secondary' },
+              {
+                label: 'Delete All Sparks',
+                className: 'btn-danger',
+                onClick: function () {
+                  vault.ideas = [];
+                  saveVault(true);
+                  renderAll();
+                  closeModal('settingsModal');
+                  showToast('Local vault cleared.');
+                }
+              }
+            ]
+          );
+        });
+
+        // Edit Spark Form
+        const editFeasRange = document.getElementById('editFeasRange');
+        editFeasRange.addEventListener('input', function () {
+          document.getElementById('editFeasValue').textContent = editFeasRange.value + '%';
+        });
+
+        document.getElementById('editSparkForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const id = document.getElementById('editIdeaId').value;
+          const idea = vault.ideas.find(function (i) { return i.id === id; });
+          if (!idea) return;
+
+          const newTitle = document.getElementById('editTitleInput').value.trim();
+          const newGenre = document.getElementById('editGenreSelect').value;
+          const newRaw = document.getElementById('editRawInput').value.trim();
+          const newFeas = Number(editFeasRange.value);
+          const newRationale = document.getElementById('editFeasRationale').value.trim();
+          const newPatent = document.getElementById('editPatentToggle').checked;
+          const newPatentNote = document.getElementById('editPatentNote').value.trim();
+
+          if (newFeas !== idea.feasibility) {
+            const delta = newFeas - idea.feasibility;
+            appendLog(idea, 'feasibility', 'Feasibility adjusted: ' + idea.feasibility + '% → ' + newFeas + '% (' + (delta > 0 ? '+' : '') + delta + '%) — ' + (newRationale || 'Manual refinement.'));
+          }
+          if (newPatent !== idea.patentPotential) {
+            appendLog(idea, 'patent', newPatent ? 'Patent Potential flag enabled.' : 'Patent Potential flag cleared.');
+          }
+
+          idea.title = newTitle || idea.title;
+          idea.genre = newGenre;
+          idea.rawText = newRaw || idea.rawText;
+          idea.feasibility = newFeas;
+          idea.feasibilityRationale = newRationale;
+          idea.patentPotential = newPatent;
+          idea.patentNote = newPatentNote;
+          idea.updatedAt = new Date().toISOString();
+
+          saveVault(true);
+          renderAll();
+          closeModal('editModal');
+          showToast('Spark refinements saved.');
+        });
+
+        // Manual Re-Evaluate Modal
+        const reevalRange = document.getElementById('reevalRange');
+        reevalRange.addEventListener('input', function () {
+          document.getElementById('reevalRangeVal').textContent = reevalRange.value + '%';
+        });
+
+        document.getElementById('reevalAutoHeuristicBtn').addEventListener('click', function () {
+          const id = document.getElementById('reevalIdeaId').value;
+          const idea = vault.ideas.find(function (i) { return i.id === id; });
+          if (!idea) return;
+          const fresh = runLocalHeuristicAnalysis(idea.rawText + ' ' + (idea.lyraNotes || ''), idea.genre);
+          reevalRange.value = fresh.feasibility;
+          document.getElementById('reevalRangeVal').textContent = fresh.feasibility + '%';
+          document.getElementById('reevalRationaleInput').value = fresh.feasibilityRationale;
+          showToast('Local heuristic estimate populated.');
+        });
+
+        document.getElementById('reevalForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const id = document.getElementById('reevalIdeaId').value;
+          const idea = vault.ideas.find(function (i) { return i.id === id; });
+          if (!idea) return;
+          const oldScore = idea.feasibility;
+          const newScore = Number(reevalRange.value);
+          const newRationale = document.getElementById('reevalRationaleInput').value.trim() || idea.feasibilityRationale;
+          const delta = newScore - oldScore;
+          const deltaStr = delta === 0 ? 'unchanged' : (delta > 0 ? '+' + delta + '%' : delta + '%');
+
+          idea.feasibility = newScore;
+          idea.feasibilityRationale = newRationale;
+          appendLog(idea, 'feasibility', 'Feasibility re-evaluated: ' + oldScore + '% → ' + newScore + '% (' + deltaStr + ') — ' + newRationale);
+          saveVault(true);
+          renderAll();
+          closeModal('reevalModal');
+          showToast('Feasibility logged: ' + oldScore + '% → ' + newScore + '%');
+        });
+      }
+
+      // Initialize App
+      function init() {
+        applyTheme(settings.theme);
+        bindEvents();
+        renderAll();
+        resetIdleLockTimer();
+        if (settings.pinEnabled && settings.pinHash) {
+          showPinLock();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
